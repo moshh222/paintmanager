@@ -7,34 +7,34 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@500;600;700;800&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-ivory: #f6f1e7;
-      --bg-sand: #ede5d6;
-      --bg-card: #fbf8f2;
-      --bg-card-hover: #fffdf9;
-      --ink-graphite: #1d1b18;
-      --ink-muted: #665f55;
-      --ink-soft: #8d8477;
-      --accent-bronze: #9a5b28;
-      --accent-bronze-dark: #754219;
-      --accent-bronze-soft: rgba(154, 91, 40, 0.12);
-      --accent-olive: #3e6346;
-      --accent-olive-soft: rgba(62, 99, 70, 0.12);
-      --accent-amber: #b87a1e;
-      --accent-danger: #9e3428;
-      --border-hairline: rgba(29, 27, 24, 0.12);
-      --border-strong: rgba(29, 27, 24, 0.22);
-      --shadow-soft: 0 8px 24px rgba(29, 27, 24, 0.06);
-      --shadow-sheet: 0 -10px 36px rgba(29, 27, 24, 0.18);
-      --radius-lg: 18px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
+      --bg-ivory: #f5f0e6;
+      --bg-sand: #eae2d3;
+      --bg-card: #fcf9f3;
+      --bg-card-hover: #ffffff;
+      --ink-graphite: #161513;
+      --ink-muted: #5e574e;
+      --ink-soft: #857c70;
+      --accent-bronze: #b8581c;
+      --accent-bronze-dark: #8c3f10;
+      --accent-bronze-soft: rgba(184, 88, 28, 0.13);
+      --accent-olive: #2f6b43;
+      --accent-olive-soft: rgba(47, 107, 67, 0.13);
+      --accent-amber: #c47d14;
+      --accent-danger: #b53324;
+      --border-hairline: rgba(22, 21, 19, 0.12);
+      --border-strong: rgba(22, 21, 19, 0.24);
+      --shadow-soft: 0 10px 26px rgba(22, 21, 19, 0.07);
+      --shadow-sheet: 0 -12px 38px rgba(22, 21, 19, 0.2);
+      --radius-lg: 20px;
+      --radius-md: 15px;
+      --radius-sm: 11px;
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --safe-top: env(safe-area-inset-top, 0px);
-      --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Unbounded', sans-serif;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
     }
 
@@ -50,25 +50,23 @@
       color: var(--ink-graphite);
       font-family: var(--font-sans);
       font-size: 15px;
-      line-height: 1.5;
+      font-weight: 600;
+      line-height: 1.48;
       min-height: 100vh;
       overflow-x: hidden;
     }
 
     body {
       padding-top: var(--safe-top);
-      padding-bottom: calc(82px + var(--safe-bottom));
+      padding-bottom: calc(84px + var(--safe-bottom));
     }
-
-    .font-serif { font-family: var(--font-serif); }
-    .font-mono { font-family: var(--font-mono); }
 
     /* Top bar */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(246, 241, 231, 0.92);
+      background: rgba(245, 240, 230, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-hairline);
       padding: 10px 14px;
@@ -85,11 +83,12 @@
     }
 
     .brand-title {
-      font-family: var(--font-serif);
-      font-weight: 700;
-      font-size: 19px;
-      line-height: 1.05;
-      letter-spacing: 0.02em;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 14px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -98,8 +97,9 @@
     .brand-sub {
       font-family: var(--font-mono);
       font-size: 10px;
+      font-weight: 700;
       color: var(--ink-muted);
-      letter-spacing: 0.04em;
+      margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -111,10 +111,11 @@
       gap: 6px;
       padding: 6px 10px;
       border-radius: 999px;
-      border: 1px solid var(--border-strong);
+      border: 1.5px solid var(--border-strong);
       background: var(--bg-card);
       font-family: var(--font-mono);
       font-size: 11px;
+      font-weight: 700;
       color: var(--ink-graphite);
       cursor: pointer;
       white-space: nowrap;
@@ -140,7 +141,7 @@
 
     .view {
       display: none;
-      animation: fadeUp 0.22s ease;
+      animation: fadeUp 0.2s ease;
     }
 
     .view.active {
@@ -152,72 +153,62 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Hero & cards */
-    .hero-card {
-      background: linear-gradient(145deg, #fbf8f2 0%, #efe6d5 100%);
-      border: 1px solid var(--border-strong);
+    /* Clean Home Hero */
+    .quote-hero {
+      background: var(--ink-graphite);
+      color: #fbf8f2;
       border-radius: var(--radius-lg);
       padding: 18px;
-      box-shadow: var(--shadow-soft);
       margin-bottom: 14px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+
+    .quote-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .eyebrow {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--accent-bronze);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .hero-title {
-      font-family: var(--font-serif);
-      font-size: 30px;
       font-weight: 700;
-      line-height: 1.08;
-      margin: 0 0 8px;
     }
 
-    .hero-desc {
-      margin: 0 0 14px;
-      color: var(--ink-muted);
-      font-size: 14px;
+    .quote-hero .eyebrow {
+      color: #e89b66;
     }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .stat-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-md);
-      padding: 10px 8px;
-      text-align: center;
-    }
-
-    .stat-val {
+    .quote-refresh {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fbf8f2;
+      border-radius: 999px;
+      padding: 4px 10px;
       font-family: var(--font-mono);
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--ink-graphite);
-      line-height: 1.2;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .stat-lbl {
-      font-size: 11px;
-      color: var(--ink-muted);
-      margin-top: 2px;
+    .quote-text {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
     }
 
     .progress-track {
       height: 8px;
-      background: rgba(29, 27, 24, 0.09);
+      background: rgba(255, 255, 255, 0.14);
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 8px;
@@ -225,46 +216,150 @@
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--accent-bronze), var(--accent-olive));
+      background: linear-gradient(90deg, #e07b39, #54b874);
       border-radius: 999px;
       transition: width 0.3s ease;
     }
 
-    .progress-meta {
+    .quote-meta {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--ink-muted);
+      font-weight: 700;
+      color: rgba(251, 248, 242, 0.78);
     }
 
-    .card {
+    /* Section Launcher Grid */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .hub-card {
       background: var(--bg-card);
-      border: 1px solid var(--border-hairline);
+      border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-md);
       padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 10px rgba(29, 27, 24, 0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 122px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+      box-shadow: 0 4px 12px rgba(22, 21, 19, 0.04);
     }
 
-    .card-head {
+    .hub-card:active {
+      transform: scale(0.98);
+      border-color: var(--accent-bronze);
+    }
+
+    .hub-card.featured {
+      grid-column: span 2;
+      background: linear-gradient(135deg, #fcf9f3 0%, #efe4d2 100%);
+      border-color: var(--accent-bronze);
+      min-height: 104px;
+    }
+
+    .hub-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 6px;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .hub-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent-bronze);
+    }
+
+    .hub-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-sand);
+      color: var(--ink-graphite);
+    }
+
+    .hub-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+
+    .hub-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Cards & typography */
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 10px rgba(22, 21, 19, 0.03);
     }
 
     .section-title {
-      font-family: var(--font-serif);
-      font-size: 22px;
-      font-weight: 700;
-      margin: 18px 0 10px;
-      line-height: 1.15;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 4px 0 12px;
+      line-height: 1.2;
     }
 
-    .section-title:first-child {
-      margin-top: 4px;
+    /* Quick Spec Grid inside Painting tab */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .spec-box {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+    }
+
+    .spec-k {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent-bronze);
+      text-transform: uppercase;
+    }
+
+    .spec-v {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+
+    .spec-d {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 2px;
     }
 
     /* Buttons & inputs */
@@ -275,20 +370,18 @@
       gap: 6px;
       padding: 11px 14px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
+      border: 1.5px solid var(--border-strong);
       background: var(--bg-card);
       color: var(--ink-graphite);
       font-family: var(--font-sans);
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 800;
       cursor: pointer;
       transition: transform 0.12s ease, background 0.15s ease;
       min-height: 44px;
     }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
+    .btn:active { transform: scale(0.98); }
 
     .btn-primary {
       background: var(--accent-bronze);
@@ -296,9 +389,7 @@
       color: #fffdf9;
     }
 
-    .btn-primary:active {
-      background: var(--accent-bronze-dark);
-    }
+    .btn-primary:active { background: var(--accent-bronze-dark); }
 
     .btn-sm {
       min-height: 36px;
@@ -316,11 +407,12 @@
       width: 100%;
       padding: 11px 12px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
+      border: 1.5px solid var(--border-strong);
       background: #fffdf9;
       color: var(--ink-graphite);
       font-family: var(--font-sans);
       font-size: 14px;
+      font-weight: 600;
       outline: none;
     }
 
@@ -329,7 +421,7 @@
     }
 
     .textarea {
-      min-height: 86px;
+      min-height: 82px;
       resize: vertical;
     }
 
@@ -354,11 +446,11 @@
     .chip {
       padding: 7px 12px;
       border-radius: 999px;
-      border: 1px solid var(--border-hairline);
+      border: 1.5px solid var(--border-hairline);
       background: var(--bg-card);
       color: var(--ink-muted);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
     }
@@ -372,9 +464,9 @@
     /* Skill item */
     .skill-item {
       background: var(--bg-card);
-      border: 1px solid var(--border-hairline);
+      border: 1.5px solid var(--border-hairline);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
+      padding: 13px 14px;
       margin-bottom: 8px;
       display: flex;
       align-items: center;
@@ -393,17 +485,19 @@
       font-family: var(--font-mono);
       font-size: 11px;
       color: var(--accent-bronze);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .skill-name {
-      font-weight: 600;
+      font-weight: 800;
       font-size: 14px;
       line-height: 1.3;
+      margin-top: 2px;
     }
 
     .skill-cat {
       font-size: 12px;
+      font-weight: 600;
       color: var(--ink-muted);
       margin-top: 2px;
     }
@@ -411,6 +505,7 @@
     .stars-badge {
       font-family: var(--font-mono);
       font-size: 12px;
+      font-weight: 700;
       padding: 5px 8px;
       border-radius: 8px;
       background: var(--bg-sand);
@@ -422,36 +517,38 @@
     .stars-badge.max {
       background: var(--accent-olive-soft);
       color: var(--accent-olive);
-      font-weight: 600;
     }
 
-    /* Bottom navigation */
+    /* 5-Tab Bottom navigation */
     .bottom-nav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
       z-index: 40;
-      background: rgba(251, 248, 242, 0.96);
+      background: rgba(252, 249, 243, 0.97);
       backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border-strong);
+      border-top: 1.5px solid var(--border-strong);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 6px calc(6px + var(--safe-bottom));
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      padding: 6px 4px calc(6px + var(--safe-bottom));
     }
 
     .nav-btn {
       background: none;
       border: none;
-      padding: 6px 4px;
+      padding: 6px 2px;
       border-radius: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       color: var(--ink-muted);
-      font-size: 11px;
-      font-weight: 600;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
       cursor: pointer;
     }
 
@@ -461,8 +558,8 @@
     }
 
     .nav-icon {
-      font-size: 17px;
-      line-height: 1.1;
+      font-size: 16px;
+      line-height: 1;
     }
 
     /* Bottom sheet modal */
@@ -470,20 +567,18 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(29, 27, 24, 0.48);
+      background: rgba(22, 21, 19, 0.52);
       display: none;
       align-items: flex-end;
       justify-content: center;
     }
 
-    .sheet-backdrop.open {
-      display: flex;
-    }
+    .sheet-backdrop.open { display: flex; }
 
     .sheet {
       width: 100%;
       max-width: 720px;
-      max-height: 88vh;
+      max-height: 90vh;
       overflow-y: auto;
       background: var(--bg-ivory);
       border-top-left-radius: 22px;
@@ -499,28 +594,37 @@
     }
 
     .sheet-handle {
-      width: 40px;
+      width: 42px;
       height: 4px;
       border-radius: 999px;
       background: var(--border-strong);
       margin: 0 auto 12px;
     }
 
+    .sheet-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin: 4px 0;
+    }
+
     .star-picker {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      margin: 10px 0 14px;
+      margin: 8px 0 14px;
     }
 
     .star-opt {
-      padding: 10px 6px;
+      padding: 10px 4px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border-strong);
+      border: 1.5px solid var(--border-strong);
       background: var(--bg-card);
       font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
       text-align: center;
     }
@@ -531,26 +635,37 @@
       color: #fffdf9;
     }
 
+    .rule-box {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-strong);
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 8px 0 10px;
+    }
+
     .tip-box {
       background: var(--accent-bronze-soft);
-      border-left: 3px solid var(--accent-bronze);
+      border-left: 3.5px solid var(--accent-bronze);
       padding: 10px 12px;
       border-radius: 8px;
       font-size: 13px;
-      margin: 10px 0 14px;
+      font-weight: 700;
+      margin: 8px 0 14px;
     }
 
     .svg-box {
       background: var(--bg-card);
-      border: 1px solid var(--border-hairline);
+      border: 1.5px solid var(--border-hairline);
       border-radius: var(--radius-md);
       padding: 8px;
-      margin: 10px 0 14px;
+      margin: 10px 0;
       text-align: center;
     }
 
     .log-entry {
-      border-left: 3px solid var(--accent-olive);
+      border-left: 3.5px solid var(--accent-olive);
       padding-left: 10px;
       margin-bottom: 10px;
     }
@@ -561,6 +676,7 @@
       padding: 12px;
       font-family: var(--font-mono);
       font-size: 13px;
+      font-weight: 700;
       margin-top: 10px;
     }
 
@@ -575,7 +691,7 @@
       padding: 8px 14px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 700;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
@@ -589,9 +705,9 @@
   <header class="topbar">
     <div class="brand">
       <div class="brand-title">МАЛЯРНЫЙ БОКС</div>
-      <div class="brand-sub" id="userLabel">Мастер · Локальный профиль</div>
+      <div class="brand-sub" id="userLabel">Мастер · Профиль</div>
     </div>
-    <button class="sync-pill" id="syncPill" onclick="openCloudSheet()" title="Настройки облака и синхронизации">
+    <button class="sync-pill" id="syncPill" onclick="openCloudSheet()">
       <span class="sync-dot"></span>
       <span id="syncText">Синхр...</span>
     </button>
@@ -600,127 +716,156 @@
   <div class="toast" id="toast"></div>
 
   <main class="container">
-    <!-- ОБЗОР -->
+    <!-- 1. ОБЗОР -->
     <section class="view active" id="view-home">
-      <div class="hero-card">
-        <div class="eyebrow">Atelier &amp; Practice Logbook · 37 этапов</div>
-        <h1 class="hero-title">Геометрия и грунт без компромиссов</h1>
-        <p class="hero-desc">80% качества финального покрытия закладывается до нанесения базы. Отмечайте уровень освоения каждого навыка, фиксируйте детали в журнале и держите пропорции под рукой.</p>
-
-        <div class="stats-grid">
-          <div class="stat-box">
-            <div class="stat-val" id="statStars">0 / 111</div>
-            <div class="stat-lbl">Звёзды</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val" id="statPercent">0%</div>
-            <div class="stat-lbl">Освоено</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val" id="statRank" style="font-size:13px;">Новичок</div>
-            <div class="stat-lbl">Ранг в боксе</div>
-          </div>
+      <div class="quote-hero">
+        <div class="quote-top">
+          <span class="eyebrow" id="rankLabel">РАНГ: НОВИЧОК</span>
+          <button class="quote-refresh" onclick="nextQuote()">Цитата ↻</button>
         </div>
-
+        <h1 class="quote-text" id="quoteText">«Блик на лаке не прощает спешки на этапе абразива.»</h1>
         <div class="progress-track">
           <div class="progress-fill" id="progressBar" style="width:0%"></div>
         </div>
-        <div class="progress-meta">
-          <span id="doneCountText">0 из 37 этапов с оценкой</span>
-          <span id="nextStepHint">Следующий: P-01</span>
+        <div class="quote-meta">
+          <span id="statStars">0 / 165★ (0%)</span>
+          <span id="nextStepHint">Далее: P-01</span>
         </div>
       </div>
 
-      <div class="btn-row" style="margin-bottom: 14px;">
-        <button class="btn btn-primary" onclick="jumpToNextSkill()">Продолжить практику</button>
-        <button class="btn" onclick="shareProgress()">Поделиться в чат ↗</button>
+      <div class="hub-grid">
+        <div class="hub-card" onclick="switchTab('prep')">
+          <div class="hub-top">
+            <span class="hub-tag">ФАЗА 01</span>
+            <span class="hub-badge" id="prepSummaryBadge">0/75★</span>
+          </div>
+          <div>
+            <div class="hub-title">Подготовка</div>
+            <div class="hub-sub">25 навыков · Риска и шпатля</div>
+          </div>
+        </div>
+
+        <div class="hub-card" onclick="switchTab('prime')">
+          <div class="hub-top">
+            <span class="hub-tag">ФАЗА 02</span>
+            <span class="hub-badge" id="primeSummaryBadge">0/36★</span>
+          </div>
+          <div>
+            <div class="hub-title">Грунт</div>
+            <div class="hub-sub">12 этапов · Наполнитель и проявка</div>
+          </div>
+        </div>
+
+        <div class="hub-card featured" onclick="switchTab('paint')">
+          <div class="hub-top">
+            <span class="hub-tag">ФАЗА 03 · ФИНИШ</span>
+            <span class="hub-badge" id="paintSummaryBadge">0/54★</span>
+          </div>
+          <div>
+            <div class="hub-title">Покраска: База, Переходы и Лак</div>
+            <div class="hub-sub">18 этапов + таблица дюз, давления и правил нанесения</div>
+          </div>
+        </div>
+
+        <div class="hub-card" onclick="switchTab('log')">
+          <div class="hub-top">
+            <span class="hub-tag">ПРАКТИКА</span>
+            <span class="hub-badge" id="logCountBadge">0 записей</span>
+          </div>
+          <div>
+            <div class="hub-title">Журнал</div>
+            <div class="hub-sub">Учёт деталей и часов</div>
+          </div>
+        </div>
+
+        <div class="hub-card" onclick="openCalcSheet()">
+          <div class="hub-top">
+            <span class="hub-tag">МИКСЕР 2K</span>
+            <span class="hub-badge">4:1 / 2:1</span>
+          </div>
+          <div>
+            <div class="hub-title">Калькулятор</div>
+            <div class="hub-sub">Грунт, лак и разбавитель</div>
+          </div>
+        </div>
       </div>
 
-      <h2 class="section-title">Фазы программы</h2>
-      <div class="card" onclick="switchTab('prep')" style="cursor:pointer;">
-        <div class="card-head">
-          <div>
-            <div class="skill-code">ФАЗА I · 25 НАВЫКОВ</div>
-            <div class="skill-name">Подготовка поверхности под грунт</div>
-          </div>
-          <span class="stars-badge" id="prepSummaryBadge">0 / 75★</span>
-        </div>
-        <div class="skill-cat">СИЗ, мойка, абразивы, выведение риски, шпатлевание, маскировка и обеспыливание.</div>
-      </div>
-
-      <div class="card" onclick="switchTab('prime')" style="cursor:pointer;">
-        <div class="card-head">
-          <div>
-            <div class="skill-code">ФАЗА II · 12 ЭТАПОВ</div>
-            <div class="skill-name">Технология грунтования</div>
-          </div>
-          <span class="stars-badge" id="primeSummaryBadge">0 / 36★</span>
-        </div>
-        <div class="skill-cat">Подбор материалов, смешивание, настройка дюзы и давления, укрывистость и проявка.</div>
-      </div>
-
-      <h2 class="section-title">Калькулятор 2K грунта / лака</h2>
-      <div class="card">
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
-          <div>
-            <label class="skill-cat" style="display:block; margin-bottom:4px;">Основа (мл)</label>
-            <input type="number" class="input" id="calcBase" value="200" min="10" oninput="calcMix()" />
-          </div>
-          <div>
-            <label class="skill-cat" style="display:block; margin-bottom:4px;">Пропорция</label>
-            <select class="select" id="calcRatio" onchange="calcMix()">
-              <option value="4:1">4 : 1 (2K грунт)</option>
-              <option value="5:1">5 : 1 (2K грунт HS)</option>
-              <option value="2:1">2 : 1 (2K лак / грунт)</option>
-              <option value="3:1">3 : 1</option>
-              <option value="1:1">1 : 1 (эпоксид / грунт)</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <label class="skill-cat" style="display:block; margin-bottom:4px;">Разбавитель (% от основы)</label>
-          <input type="number" class="input" id="calcThinner" value="10" min="0" max="50" oninput="calcMix()" />
-        </div>
-        <div class="calc-result" id="calcResult"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="jumpToNextSkill()">Продолжить →</button>
+        <button class="btn" onclick="shareProgress()">Прогресс в чат ↗</button>
       </div>
     </section>
 
-    <!-- ПОДГОТОВКА 25 -->
+    <!-- 2. ПОДГОТОВКА (25) -->
     <section class="view" id="view-prep">
-      <h2 class="section-title">Подготовка под грунт (25)</h2>
+      <h2 class="section-title">01 · Подготовка под грунт (25)</h2>
       <div class="toolbar">
-        <input type="search" class="input" id="searchPrep" placeholder="Поиск по навыкам подготовки..." oninput="renderSkills('prep')" />
+        <input type="search" class="input" id="searchPrep" placeholder="Поиск по подготовке..." oninput="renderSkills('prep')" />
         <div class="chips" id="chipsPrep"></div>
       </div>
       <div id="listPrep"></div>
     </section>
 
-    <!-- ГРУНТОВАНИЕ 12 -->
+    <!-- 3. ГРУНТОВАНИЕ (12) -->
     <section class="view" id="view-prime">
-      <h2 class="section-title">Этапы грунтования (12)</h2>
+      <h2 class="section-title">02 · Грунтование (12)</h2>
       <div class="toolbar">
-        <input type="search" class="input" id="searchPrime" placeholder="Поиск по этапам грунтования..." oninput="renderSkills('prime')" />
+        <input type="search" class="input" id="searchPrime" placeholder="Поиск по грунтованию..." oninput="renderSkills('prime')" />
         <div class="chips" id="chipsPrime"></div>
       </div>
       <div id="listPrime"></div>
     </section>
 
-    <!-- ЖУРНАЛ РАБОТ -->
+    <!-- 4. ПОКРАСКА (18 + ШПАРГАЛКА) -->
+    <section class="view" id="view-paint">
+      <h2 class="section-title">03 · Покраска: база и лак (18)</h2>
+
+      <div class="spec-grid">
+        <div class="spec-box">
+          <div class="spec-k">Дюза · База / Лак</div>
+          <div class="spec-v">1.2 – 1.4 мм</div>
+          <div class="spec-d">HVLP / RP · факел на 100%</div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-k">Давление на пистолете</div>
+          <div class="spec-v">1.8 – 2.2 бар</div>
+          <div class="spec-d">1.5–1.8 бар для капельного слоя</div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-k">Дистанция и шаг</div>
+          <div class="spec-v">15–20 см · 60%</div>
+          <div class="spec-d">Строго перпендикулярно детали</div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-k">Выдержка слоёв</div>
+          <div class="spec-v">5–15 мин (20°C)</div>
+          <div class="spec-d">База — до мата · Лак — до отлипа</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input type="search" class="input" id="searchPaint" placeholder="Поиск: металлик, переход, шагрень, лак..." oninput="renderSkills('paint')" />
+        <div class="chips" id="chipsPaint"></div>
+      </div>
+      <div id="listPaint"></div>
+    </section>
+
+    <!-- 5. ЖУРНАЛ РАБОТ -->
     <section class="view" id="view-log">
       <h2 class="section-title">Журнал работ в боксе</h2>
       <div class="card">
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
-          <input type="text" class="input" id="logPart" placeholder="Деталь (напр., Крыло ПЛ)" />
+          <input type="text" class="input" id="logPart" placeholder="Деталь (напр., Капот)" />
           <input type="number" class="input" id="logHours" placeholder="Часов" step="0.5" min="0.5" value="2" />
         </div>
-        <input type="text" class="input" id="logNotes" placeholder="Абразив, шпатлёвка, грунт или вывод..." style="margin-bottom:8px;" />
-        <button class="btn btn-primary" style="width:100%;" onclick="addLogEntry()">Добавить запись в журнал</button>
+        <input type="text" class="input" id="logNotes" placeholder="Система ЛКП, дюза, итог..." style="margin-bottom:8px;" />
+        <button class="btn btn-primary" style="width:100%;" onclick="addLogEntry()">Добавить запись</button>
       </div>
       <div id="logList"></div>
     </section>
   </main>
 
-  <!-- BOTTOM NAV -->
+  <!-- 5-TAB BOTTOM NAV -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
       <span class="nav-icon">◈</span>
@@ -734,6 +879,10 @@
       <span class="nav-icon">◪</span>
       <span>Грунт</span>
     </button>
+    <button class="nav-btn" data-tab="paint" onclick="switchTab('paint')">
+      <span class="nav-icon">✦</span>
+      <span>Покраска</span>
+    </button>
     <button class="nav-btn" data-tab="log" onclick="switchTab('log')">
       <span class="nav-icon">☰</span>
       <span>Журнал</span>
@@ -745,15 +894,15 @@
     <div class="sheet">
       <div class="sheet-handle"></div>
       <div class="skill-code" id="sheetCode"></div>
-      <h3 class="hero-title" style="font-size:24px; margin-bottom:4px;" id="sheetTitle"></h3>
+      <h3 class="sheet-title" id="sheetTitle"></h3>
       <div class="skill-cat" id="sheetCat" style="margin-bottom:10px;"></div>
       <p id="sheetDesc" style="margin:0 0 10px; font-size:14px;"></p>
 
       <div class="svg-box" id="sheetSvg"></div>
-
+      <div class="rule-box" id="sheetRules" style="display:none;"></div>
       <div class="tip-box" id="sheetTip"></div>
 
-      <div class="eyebrow" style="margin-bottom:4px;">Оценка освоения</div>
+      <div class="eyebrow" style="margin-bottom:4px;">Уровень освоения</div>
       <div class="star-picker" id="starPicker">
         <button class="star-opt" data-s="0" onclick="selectStars(0)">0★</button>
         <button class="star-opt" data-s="1" onclick="selectStars(1)">1★ База</button>
@@ -762,7 +911,7 @@
       </div>
 
       <div class="eyebrow" style="margin-bottom:4px;">Заметки в боксе</div>
-      <textarea class="textarea" id="sheetNote" placeholder="Запишите наблюдения, зерно, поведение материала..."></textarea>
+      <textarea class="textarea" id="sheetNote" placeholder="Запишите настройки пистолета, разбавитель, нюансы..."></textarea>
 
       <div class="btn-row" style="margin-top:12px;">
         <button class="btn" onclick="closeSheet('skillSheet')">Закрыть</button>
@@ -771,13 +920,44 @@
     </div>
   </div>
 
+  <!-- CALCULATOR SHEET -->
+  <div class="sheet-backdrop" id="calcSheet" onclick="backdropClose(event, 'calcSheet')">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="eyebrow">Миксер материалов</div>
+      <h3 class="sheet-title" style="margin-bottom:10px;">Калькулятор 2K грунта и лака</h3>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
+        <div>
+          <label class="skill-cat" style="display:block; margin-bottom:4px;">Основа (мл)</label>
+          <input type="number" class="input" id="calcBase" value="200" min="10" oninput="calcMix()" />
+        </div>
+        <div>
+          <label class="skill-cat" style="display:block; margin-bottom:4px;">Пропорция</label>
+          <select class="select" id="calcRatio" onchange="calcMix()">
+            <option value="2:1">2 : 1 (2K лак / грунт)</option>
+            <option value="4:1">4 : 1 (2K грунт)</option>
+            <option value="5:1">5 : 1 (2K грунт HS)</option>
+            <option value="3:1">3 : 1</option>
+            <option value="1:1">1 : 1 (эпоксид)</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="skill-cat" style="display:block; margin-bottom:4px;">Разбавитель (% от основы)</label>
+        <input type="number" class="input" id="calcThinner" value="10" min="0" max="50" oninput="calcMix()" />
+      </div>
+      <div class="calc-result" id="calcResult"></div>
+      <button class="btn" style="width:100%; margin-top:12px;" onclick="closeSheet('calcSheet')">Закрыть</button>
+    </div>
+  </div>
+
   <!-- CLOUD / SETTINGS SHEET -->
   <div class="sheet-backdrop" id="cloudSheet" onclick="backdropClose(event, 'cloudSheet')">
     <div class="sheet">
       <div class="sheet-handle"></div>
-      <div class="eyebrow">Синхронизация и данные</div>
-      <h3 class="hero-title" style="font-size:24px; margin-bottom:8px;">Облако Supabase и бэкап</h3>
-      <p class="hero-desc" id="cloudStatusText">Проверяем подключение к базе...</p>
+      <div class="eyebrow">Синхронизация</div>
+      <h3 class="sheet-title" style="margin-bottom:6px;">Облако Supabase и бэкап</h3>
+      <p class="skill-cat" id="cloudStatusText" style="margin-bottom:12px;">Проверяем подключение...</p>
 
       <div style="margin-bottom:8px;">
         <label class="skill-cat" style="display:block; margin-bottom:4px;">Supabase Project URL</label>
@@ -789,8 +969,8 @@
       </div>
 
       <div class="btn-row" style="margin-bottom:10px;">
-        <button class="btn btn-primary" onclick="saveCloudConfig()">Сохранить и синхр.</button>
-        <button class="btn" onclick="pullFromCloud()">Загрузить из облака</button>
+        <button class="btn btn-primary" onclick="saveCloudConfig()">Сохранить</button>
+        <button class="btn" onclick="pullFromCloud()">Загрузить</button>
       </div>
 
       <div class="btn-row">
@@ -805,6 +985,15 @@
     const DEFAULT_SUPABASE_URL = 'https://tbnorgqnoacustyrlqnw.supabase.co';
     const DEFAULT_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRibm9yZ3Fub2FjdXN0eXJscW53Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MjE1MjQsImV4cCI6MjExMTI5NzUyNH0.0hogRHpENUt76Jf5qubWyGEGkkyYEtqNYgjp3PE9Un0';
 
+    const QUOTES = [
+      '«Блик на лаке не прощает спешки на этапе абразива.»',
+      '«Идеальная покраска начинается с чистого пола и сухого воздуха.»',
+      '«Не пытайся залить деталь за один проход — строй слой системно.»',
+      '«Металлик любит ровную руку, стабильную дистанцию и капельный контроль.»',
+      '«Лучшая полировка — та, которая после камеры почти не нужна.»',
+      '«Выдержка между слоями экономит часы на перекрасе.»'
+    ];
+
     const PREP_SKILLS = [
       { id: 'P-01', cat: 'СИЗ и безопасность', title: 'Респиратор и угольные фильтры', desc: 'Подбор полумаски с фильтрами A1/A2 и предфильтрами P2/P3, проверка прилегания по контуру лица.', tip: 'Снимайте маску только за пределами зоны пыления, чтобы не вдыхать осевшую пыль с резинок.' },
       { id: 'P-02', cat: 'СИЗ и безопасность', title: 'Защита глаз и кожи', desc: 'Закрытые очки или щиток при шлифовке и работе с химией, нитриловые перчатки при работе с растворителями.', tip: 'Нитрил плотнее латекса при контакте с обезжиривателями и акриловыми разбавителями.' },
@@ -817,15 +1006,15 @@
       { id: 'P-09', cat: 'Зачистка и дефекты', title: 'Локальное вскрытие коррозии и сколов', desc: 'Полное удаление очагов ржавчины до чистого светлого металла, включая края сколов.', tip: 'Если оставить тёмные точки коррозии под грунтом, вздутие вернётся.' },
       { id: 'P-10', cat: 'Зачистка и дефекты', title: 'Снятие старого ЛКП и переходы на заводское покрытие', desc: 'Плавное стачивание краёв ремонта без резких ступенек и перегрева пластика/металла.', tip: 'Делайте широкий плавный «ус» вокруг повреждённого участка — так переход не проявится.' },
       { id: 'P-11', cat: 'Зачистка и дефекты', title: 'Подготовка голого металла под травящий/эпоксидный грунт', desc: 'Выбор правильного зерна для адгезии (обычно P80–P180 в зависимости от системы материалов).', tip: 'Голый металл долго не оставляйте открытым — сразу закрывайте грунтом.' },
-      { id: 'P-12', cat: 'Зачистка и дефекты', title: 'Удаление заводского/ремонтного катафореза и старой шпатлёвки', desc: 'Оценка прочности старых слоёв: отслаивающиеся и потрескавшиеся участки снимаются полностью.', tip: 'Надёжное основание важнее скорости — слабый слой снизу тянет за собой весь ремонт.' },
-      { id: 'P-13', cat: 'Шпатлевание', title: 'Подбор типа шпатлёвки (стекло, волокно, универсальная, доводочная)', desc: 'Понимание, где применять армирующую/стекловолокно, базовую наполняющую и финишную/доводочную.', tip: 'Стекловолокно и металлонаполненные составы — для прочности и глубины, доводочные — для тонкого вывода.' },
-      { id: 'P-14', cat: 'Шпатлевание', title: 'Точный замес шпатлёвки с отвердителем', desc: 'Соблюдение пропорции (обычно 2–3% по весу) и тщательное перемешивание без пузырьков воздуха.', tip: 'Перебор отвердителя даёт пятна просвечивания и хрупкость, недобор — липкость и усадку.' },
+      { id: 'P-12', cat: 'Зачистка и дефекты', title: 'Удаление старой шпатлёвки и слабых слоёв', desc: 'Оценка прочности старых слоёв: отслаивающиеся и потрескавшиеся участки снимаются полностью.', tip: 'Надёжное основание важнее скорости — слабый слой снизу тянет за собой весь ремонт.' },
+      { id: 'P-13', cat: 'Шпатлевание', title: 'Подбор типа шпатлёвки (волокно, универсальная, финишная)', desc: 'Понимание, где применять армирующую/стекловолокно, базовую наполняющую и доводочную.', tip: 'Стекловолокно — для прочности и глубины, доводочные — для тонкого вывода пор и риски.' },
+      { id: 'P-14', cat: 'Шпатлевание', title: 'Точный замес шпатлёвки с отвердителем', desc: 'Соблюдение пропорции (2–3% по весу) и тщательное перемешивание без пузырьков воздуха.', tip: 'Перебор отвердителя даёт пятна просвечивания и хрупкость, недобор — липкость и усадку.' },
       { id: 'P-15', cat: 'Шпатлевание', title: 'Нанесение шпатлёвки без воздушных раковин', desc: 'Работа шпателем под правильным углом с прижимом от центра к краям.', tip: 'Набирайте состав на ребро шпателя чисто, без наплывов на обратной стороне.' },
       { id: 'P-16', cat: 'Шпатлевание', title: 'Выведение плоскости и геометрии ребра', desc: 'Перекрёстные движения бруском с контролем световой бликовой линии и проявкой.', tip: 'Чередуйте направления шлифовки под углом ~45°, чтобы сразу видеть ямы и бугры.' },
       { id: 'P-17', cat: 'Шпатлевание', title: 'Утончение краёв шпатлёвки («выход на ноль»)', desc: 'Плавное сведение границы шпатлёвки с металлом или старым покрытием.', tip: 'Чёткая граница шпатлёвки почти всегда проступает сквозь грунт и базу.' },
-      { id: 'P-18', cat: 'Шпатлевание', title: 'Работа с проявочным покрытием (сухим или аэрозольным)', desc: 'Нанесение проявки тонким слоем для контроля глубины риски и неровностей.', tip: 'Пока следы проявки не ушли полностью — плоскость ещё не выведена.' },
-      { id: 'P-19', cat: 'Переход на грунт', title: 'Снятие грубой риски после шпатлёвки и ремонта', desc: 'Последовательный переход с грубого зерна на более мелкое (например, P80 → P120 → P180/P240).', tip: 'Не перескакивайте через два шага зерна — глубокая риска останется.' },
-      { id: 'P-20', cat: 'Переход на грунт', title: 'Матирование прилегающих зон под грунт', desc: 'Подготовка зоны вокруг ремонта (обычно P320–P500 в зависимости от техкарты) для сцепления грунта.', tip: 'Матируйте с запасом 10–15 см за пределы будущего пятна грунта.' },
+      { id: 'P-18', cat: 'Шпатлевание', title: 'Работа с проявочным покрытием', desc: 'Нанесение сухой или аэрозольной проявки тонким слоем для контроля глубины риски.', tip: 'Пока следы проявки не ушли полностью — плоскость ещё не выведена.' },
+      { id: 'P-19', cat: 'Переход на грунт', title: 'Снятие грубой риски после шпатлёвки', desc: 'Последовательный переход с грубого зерна на мелкое (P80 → P120 → P180/P240).', tip: 'Не перескакивайте через два шага зерна — глубокая риска останется.' },
+      { id: 'P-20', cat: 'Переход на грунт', title: 'Матирование прилегающих зон под грунт', desc: 'Подготовка зоны вокруг ремонта (P320–P500 по техкарте) для надёжного сцепления грунта.', tip: 'Матируйте с запасом 10–15 см за пределы будущего пятна грунта.' },
       { id: 'P-21', cat: 'Переход на грунт', title: 'Сенсорный контроль («слепое» прощупывание)', desc: 'Проверка поверхности ладонью через тонкую перчатку или ткань для поиска микроволн.', tip: 'Пальцы чувствуют плавные волны, которые глаз иногда пропускает при плохом свете.' },
       { id: 'P-22', cat: 'Маскировка', title: 'Оклейка проёмов, кромок и уплотнителей', desc: 'Аккуратная работа малярным скотчем и валиком/шнуром для защиты внутренних полостей.', tip: 'Заворачивайте край скотча или приподнимайте резинку, чтобы не получить жёсткую ступеньку.' },
       { id: 'P-23', cat: 'Маскировка', title: 'Укрытие кузова бумагой/плёнкой от опыла', desc: 'Полное закрытие соседних деталей от оседания абразивной пыли и грунтового тумана.', tip: 'Используйте антистатическую малярную плёнку — она притягивает опыл и не сползает.' },
@@ -834,22 +1023,169 @@
     ];
 
     const PRIME_SKILLS = [
-      { id: 'G-01', cat: 'Материалы и химия', title: 'Выбор системы грунта под задачу', desc: 'Различие между 2K акриловым наполнителем, эпоксидным грунтом, кислотным (wash) грунтом и грунтом по пластику.', tip: 'Кислотный грунт не перекрывают напрямую 2K шпатлёвкой — сначала идёт изолятор/эпоксид.' },
+      { id: 'G-01', cat: 'Материалы и химия', title: 'Выбор системы грунта под задачу', desc: 'Различие между 2K акриловым наполнителем, эпоксидным грунтом, кислотным грунтом и грунтом по пластику.', tip: 'Кислотный грунт не перекрывают напрямую 2K шпатлёвкой — сначала идёт изолятор/эпоксид.' },
       { id: 'G-02', cat: 'Материалы и химия', title: 'Чтение технической карты (TDS)', desc: 'Проверка пропорции смешивания, жизнеспособности смеси, межслойной выдержки и времени сушки.', tip: 'Соблюдение TDS избавляет от просадок, пузырей и плохой шлифуемости.' },
       { id: 'G-03', cat: 'Подготовка смеси', title: 'Точное соблюдение пропорции и вязкости', desc: 'Смешивание основы, отвердителя и при необходимости разбавителя с контролем вязкости.', tip: 'Не лейте разбавитель «на глаз» слишком много — грунт потеряет толщину и начнёт течь.' },
-      { id: 'G-04', cat: 'Подготовка смеси', title: 'Фильтрация грунта через мерный стакан/воронку', desc: 'Процеживание готовой смеси через фильтр (обычно 125–190 мкм) перед заливкой в бачок.', tip: 'Фильтр убирает случайные сгустки и соринки, которые испортили бы факел.' },
+      { id: 'G-04', cat: 'Подготовка смеси', title: 'Фильтрация грунта через воронку', desc: 'Процеживание готовой смеси через фильтр (125–190 мкм) перед заливкой в бачок.', tip: 'Фильтр убирает случайные сгустки и соринки, которые испортили бы факел.' },
       { id: 'G-05', cat: 'Оборудование', title: 'Подбор дюзы краскопульта под грунт', desc: 'Использование дюз 1.6–2.0 мм (или 2.2–2.5 мм для густых наполнителей) под тип краскопульта.', tip: 'Слишком маленькая дюза заставит гнать грунт на высоком давлении и даст сухой опыл.' },
       { id: 'G-06', cat: 'Оборудование', title: 'Настройка давления воздуха и подачи материала', desc: 'Регулировка входного/рабочего давления, ширины факела и открытия иглы.', tip: 'Настраивайте давление при нажатом курке на пробном листе.' },
       { id: 'G-07', cat: 'Оборудование', title: 'Проверка формы факела на тест-листе', desc: 'Оценка равномерности распыла по высоте факела без «гантелей» и перекосов.', tip: 'Ровный вытянутый эллипс без плевков — признак чистого сопла и верных настроек.' },
       { id: 'G-08', cat: 'Техника нанесения', title: 'Дистанция, скорость и перекрытие проходов', desc: 'Выдержка дистанции 12–18 см, ровная скорость руки и перекрытие факела на 50–70%.', tip: 'Двигайте весь корпус/предплечье, а не только кисть — так сохраняется ровная дуга.' },
-      { id: 'G-09', cat: 'Техника нанесения', title: 'Первый «прилипающий» слой и последующие слои', desc: 'Нанесение первого тонкого слоя для адгезии и полных мокрых слоёв для набора толщины.', tip: 'Не пытайтесь набрать всю толщину за один жирный проход — получите подтёк или закипание.' },
+      { id: 'G-09', cat: 'Техника нанесения', title: 'Первый «прилипающий» слой и полные слои', desc: 'Нанесение первого тонкого слоя для адгезии и полных мокрых слоёв для набора толщины.', tip: 'Не пытайтесь набрать всю толщину за один жирный проход — получите подтёк или закипание.' },
       { id: 'G-10', cat: 'Межслойная выдержка', title: 'Контроль подсушки между слоями до матового состояния', desc: 'Выдержка 5–15 минут (по температуре и TDS) до нанесения следующего слоя.', tip: 'Наносить второй мокрый слой по сырому первому опасно для стабильности слоя.' },
       { id: 'G-11', cat: 'Контроль и дефекты', title: 'Контроль толщины слоя и отсутствие дефектов', desc: 'Проверка на отсутствие подтёков, кратеров, закипания и сухого опыла на краях.', tip: 'Сразу после грунтования промойте краскопульт — засохший 2K грунт чистится в разы тяжелее.' },
       { id: 'G-12', cat: 'Подготовка к шлифовке', title: 'Сушка и проявка перед шлифованием грунта', desc: 'Полная выдержка/сушка по технологии и нанесение проявки перед выведением плоскости.', tip: 'Не шлифуйте недосушенный 2K грунт — он забивает абразив и проседает позже.' }
     ];
 
-    const ALL_SKILLS = [...PREP_SKILLS, ...PRIME_SKILLS];
-    const STORAGE_KEY = 'malyar_box_tg_v1';
+    const PAINT_SKILLS = [
+      {
+        id: 'K-01',
+        cat: 'Подготовка к базе',
+        title: 'Шлифовка грунта под базу и акрил (P400–P800)',
+        desc: 'Финишное выведение грунта перед покраской: под тёмные акрилы достаточно P400–P500 на сухую с мягкой подложкой, под светлые металлики и перламутры — P500–P600 (или P800 по мокрому).',
+        rules: 'Правило риски: ни одна царапина от P240/P320 не должна остаться — база усядет и повторит риску под лаком.',
+        tip: 'Используйте мягкую проставку (5–10 мм) на эксцентрике, чтобы не протереть грунт на рёбрах и не набить ям.'
+      },
+      {
+        id: 'K-02',
+        cat: 'Подготовка к базе',
+        title: 'Матирование зоны перехода (скотч-брайт + матирующая паста)',
+        desc: 'При окраске переходом соседнюю зону детали матируют серым (P800–P1000) или золотым скотч-брайтом с матирующей пастой, уделяя особое внимание краям, торцам и выштамповкам.',
+        rules: 'Правило глянца: матовой должна стать вся зона, куда попадёт лак — иначе по границе пойдёт отслоение.',
+        tip: 'Проходите труднодоступные углы и вокруг ручек вручную скотч-брайтом до полного исчезновения блеска.'
+      },
+      {
+        id: 'K-03',
+        cat: 'Подготовка к базе',
+        title: 'Обезжиривание, антистатик и липкая салфетка перед базой',
+        desc: 'Финишная очистка в два шага: сначала водно-спиртовой антистатик (снимает статику с пластика и после скотч-брайта), затем мягкий обезжириватель и лёгкий проход липкой салфеткой.',
+        rules: 'Правило антистатика: на пластиковых бамперах без снятия статики пыль притягивается прямо на свежий лак.',
+        tip: 'Не давите липкой салфеткой на свежий грунт — ведите её под собственным весом.'
+      },
+      {
+        id: 'K-04',
+        cat: 'Настройка краскопульта',
+        title: 'Подбор дюзы, вязкости и давления под базу и лак',
+        desc: 'Настройка окрасочного пистолета (дюза 1.2–1.3 мм для базы и 1.3–1.4 мм для лака), проверка времени истечения по вискозиметру DIN 4 и выставление рабочего давления при нажатом курке.',
+        rules: 'Правило факела: отпечаток на тест-бумаге за 1 секунду должен быть ровным вытянутым овалом без утолщений сверху и снизу.',
+        tip: 'Проверяйте давление на манометре у ручки пистолета только при полностью нажатом курке.'
+      },
+      {
+        id: 'K-05',
+        cat: 'Настройка краскопульта',
+        title: 'Фильтрация краски (125 мкм) и лака (190 мкм)',
+        desc: 'Процеживание готовой базы через ситечко 125 мкм, а акрила или 2K лака через 190 мкм перед заливкой в бачок, даже если материал только что из новой банки.',
+        rules: 'Правило чистоты: одна засохшая чешуйка с крышки банки способна забить сопло или лечь в центр капота.',
+        tip: 'Перед покраской сделайте контрольный пшик в сторону на бумагу, чтобы сбросить воздух и первую каплю.'
+      },
+      {
+        id: 'K-06',
+        cat: 'Техника нанесения базы',
+        title: 'Базовая геометрия: дистанция 15–20 см, угол 90° и перекрытие 60%',
+        desc: 'Ведение краскопульта строго параллельно поверхности на постоянной дистанции без «маятника» кистью, с перекрытием каждого предыдущего прохода на 50–70% ширины факела.',
+        rules: 'Правило курка: сначала начинаем движение рукой, затем нажимаем курок; в конце прохода сначала отпускаем курок, затем останавливаем руку.',
+        tip: 'Если качать пистолет дугой, в центре факела будет перелив, а по краям — сухой опыл и полосы.'
+      },
+      {
+        id: 'K-07',
+        cat: 'Техника нанесения базы',
+        title: 'Порядок прокраса детали: торцы, рёбра и плоскости',
+        desc: 'Сначала прокрашиваются труднодоступные места, торцы, кромки, ниши под ручки и острые рёбра жёсткости, а затем основные плоскости сверху вниз.',
+        rules: 'Правило кромок: на острых гранях краска и лак стягиваются при сушке — без предварительного прохода кромки легко протереть.',
+        tip: 'Начинайте с дальних и нижних участков детали, чтобы не тянуться рукавом над уже покрашенной поверхностью.'
+      },
+      {
+        id: 'K-08',
+        cat: 'Техника нанесения базы',
+        title: 'Укрывистость базы: 1-й припыльный и 2-й полный слой',
+        desc: 'Нанесение первого полумокрого связующего слоя (50–70% укрывистости) для равномерного сцепления и последующих полных слоёв до полного перекрытия подложки.',
+        rules: 'Правило подложки: если грунт сильно отличается по тону от базы, используйте цветную подложку — иначе уйдёт 4–5 слоёв и вырастет риск отслоения.',
+        tip: 'Проверяйте укрывистость фонариком с индексом цветопередачи (CRI 95+) под разными углами.'
+      },
+      {
+        id: 'K-09',
+        cat: 'Металлики и перламутры',
+        title: 'Контрольный «капельный» (ориентирующий) слой на металлике',
+        desc: 'После полного укрытия металлика делается финальный выравнивающий слой с увеличенной дистанцией (25–30 см), пониженным давлением (1.4–1.6 бар) и быстрым проходом.',
+        rules: 'Правило зерна: алюминиевые чешуйки в мокром слое тонут и темнят цвет, а в капельном ложатся ровно на поверхность и убирают «яблочность».',
+        tip: 'Между полным слоем и капельным дайте базе подматоваться 5–7 минут, иначе капля утонет в мокрой базе.'
+      },
+      {
+        id: 'K-10',
+        cat: 'Металлики и перламутры',
+        title: 'Выкрас тест-пластины перед покраской кузова',
+        desc: 'Обязательный тестовый выкрас на металлической/пластиковой карточке по той же схеме слоёв, давлению и вязкости, что и на машине, с последующим покрытием лаком.',
+        rules: 'Правило тест-карты: на высохшей базе без лака металлик всегда выглядит темнее и мутнее — сверяйте цвет только под лаком и на дневном свете.',
+        tip: 'Записывайте на обратной стороне тест-карты номер пистолета, давление и число слоёв.'
+      },
+      {
+        id: 'K-11',
+        cat: 'Покраска переходом',
+        title: 'Плавный переход по базе (растяжка опыла)',
+        desc: 'Каждый следующий слой базы наносится чуть шире предыдущего, а на последнем проходе факел плавно отводится от детали на границах пятна для растворения опыла.',
+        rules: 'Правило растяжки: оставляйте минимум 20–30 см чистого матового пространства на детали для свободного растворения границы.',
+        tip: 'Для сложных серебристых и светлых металликов используйте биндер (бесцветную базу) перед растяжкой зерна.'
+      },
+      {
+        id: 'K-12',
+        cat: 'Нанесение лака',
+        title: 'Выдержка базы перед лаком (правило полного мата)',
+        desc: 'Перед нанесением 2K лака база должна полностью испарить разбавитель и стать равномерно матовой (обычно 10–20 минут при 20°C), после чего при необходимости аккуратно снимается сухой опыл.',
+        rules: 'Правило растворителя: если запереть недосушенную базу лаком, она потеряет блеск, пойдёт кратерами или потеряет адгезию.',
+        tip: 'Не передерживайте базу дольше окна перекрытия из техкарты (обычно 12–24 часа), иначе лак может отслоиться.'
+      },
+      {
+        id: 'K-13',
+        cat: 'Нанесение лака',
+        title: 'Техника 1.5 или 2 полных слоя 2K лака без подтёков',
+        desc: 'Нанесение лака по системе «полумокрый + полный глянцевый» (1.5 слоя для HS лаков) или «два полных слоя» (MS лаки) с чёткой межслойной выдержкой до лёгкого отлипа.',
+        rules: 'Правило отлипа: коснитесь оклейки рядом с деталью — лак должен тянуться тонкими нитями, но не оставаться на перчатке.',
+        tip: 'Первый слой задаёт рисунок шагрени и держит второй слой — не заливайте первый слой на грани срыва.'
+      },
+      {
+        id: 'K-14',
+        cat: 'Нанесение лака',
+        title: 'Контроль шагрени под заводской рисунок (скорость и вязкость)',
+        desc: 'Подбор скорости ведения пистолета, процента разбавителя (медленный/стандартный) и температуры в боксе, чтобы шаг и глубина шагрени совпали с соседними заводскими деталями.',
+        rules: 'Правило температуры: в жару (+28°C и выше) используйте медленный отвердитель и разбавитель, иначе лак не успеет растечься.',
+        tip: 'Смотрите на отражение линейной лампы в свежем лаке сразу после прохода — по блику видно натяжение.'
+      },
+      {
+        id: 'K-15',
+        cat: 'Покраска переходом',
+        title: 'Переход по лаку (растворитель для переходов Blender)',
+        desc: 'При локальном лакировании граница нового лака не доводится до края скотча, а сразу напыляется специальным растворителем для переходов (Spot Blender) в 2–3 лёгких прохода.',
+        rules: 'Правило границы: никогда не клейте малярный скотч ребром поперек плоскости — получите жёсткую ступеньку.',
+        tip: 'Если переход делается на стойке крыши, выбирайте самое узкое место и растягивайте блендер на 10–15 см.'
+      },
+      {
+        id: 'K-16',
+        cat: 'Дефекты покраски',
+        title: 'Профилактика кратеров (силикон), закипания и опыла',
+        desc: 'Распознавание причин дефектов: кратеры («рыбий глаз») от силикона/масла в воздухе, закипание от толстого слоя и быстрой сушки, сухой опыл от высокой дистанции или скорости.',
+        rules: 'Правило компрессора: проверяйте влагомаслоотделитель перед каждой покраской — капля конденсата в шланге губит всю деталь.',
+        tip: 'Если в первом слое лака появились единичные кратеры, дайте ему подсохнуть и закройте тонким полусухим напылом перед полным слоем.'
+      },
+      {
+        id: 'K-17',
+        cat: 'Финиш и полировка',
+        title: 'Срезка пылинок (катер / P1500–P3000) и снятие подтёков',
+        desc: 'После полной полимеризации лака точечное срезание соринок твёрдым мини-бруском или катером с последующей перебивкой риски кружками P2000 → P3000 на мягкой подложке.',
+        rules: 'Правило терпения: никогда не точите свежий подтёк на следующий день, если он не прожарен — внутри он мягкий и при шлифовке вырвется.',
+        tip: 'Оклеивайте соседние кромки и рёбра скотчем перед полировкой, чтобы не прожечь лак кругом.'
+      },
+      {
+        id: 'K-18',
+        cat: 'Финиш и полировка',
+        title: 'Двухшаговая полировка и уход за пистолетом после работы',
+        desc: 'Восстановление глубокого глянца крупноабразивной пастой (мех/жёсткий поролон) и антиголограммной пастой (мягкий поролон), плюс полная разборка и промывка дюзы и воздушной головы.',
+        rules: 'Правило инструмента: чистый краскопульт — 50% успеха следующей покраски. Не замачивайте весь корпус в растворителе, чтобы не убить уплотнения.',
+        tip: 'Продуйте воздушные каналы головы после промывки и капните каплю смазки без силикона на резьбу иглы.'
+      }
+    ];
+
+    const ALL_SKILLS = [...PREP_SKILLS, ...PRIME_SKILLS, ...PAINT_SKILLS];
+    const STORAGE_KEY = 'malyar_box_tg_v2';
 
     let state = {
       stars: {},
@@ -866,15 +1202,19 @@
     let tempStars = 0;
     let filterPrep = 'all';
     let filterPrime = 'all';
+    let filterPaint = 'all';
+    let quoteIdx = Math.floor(Math.random() * QUOTES.length);
     let tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     let tgUser = null;
 
     function initApp() {
       loadLocalState();
       initTelegram();
+      renderQuote();
       calcMix();
       renderChips('prep');
       renderChips('prime');
+      renderChips('paint');
       renderAll();
       syncWithCloud(true);
     }
@@ -890,11 +1230,9 @@
             document.getElementById('userLabel').textContent = `${name} · ID ${tgUser.id}`;
           }
           tg.BackButton.onClick(() => {
-            if (document.getElementById('skillSheet').classList.contains('open')) {
-              closeSheet('skillSheet');
-            } else if (document.getElementById('cloudSheet').classList.contains('open')) {
-              closeSheet('cloudSheet');
-            }
+            ['skillSheet', 'calcSheet', 'cloudSheet'].forEach(id => {
+              if (document.getElementById(id).classList.contains('open')) closeSheet(id);
+            });
           });
         } catch (e) {}
       }
@@ -917,9 +1255,19 @@
       window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
+    function renderQuote() {
+      document.getElementById('quoteText').textContent = QUOTES[quoteIdx % QUOTES.length];
+    }
+
+    function nextQuote() {
+      haptic('light');
+      quoteIdx = (quoteIdx + 1) % QUOTES.length;
+      renderQuote();
+    }
+
     function loadLocalState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('malyar_box_tg_v1');
         if (raw) {
           const parsed = JSON.parse(raw);
           state = {
@@ -939,14 +1287,6 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
-      if (tg && tg.CloudStorage) {
-        try {
-          const compact = JSON.stringify({ stars: state.stars, notes: state.notes, logs: state.logs, updatedAt: state.updatedAt });
-          if (compact.length < 3800) {
-            tg.CloudStorage.setItem('malyar_progress', compact);
-          }
-        } catch (e) {}
-      }
     }
 
     function getUserId() {
@@ -1104,45 +1444,35 @@
     }
 
     function getRank(stars) {
-      if (stars >= 95) return 'Легенда цеха';
-      if (stars >= 65) return 'Мастер-колорист';
-      if (stars >= 35) return 'Практик';
-      if (stars >= 12) return 'Подготовитель';
-      return 'Новичок';
+      if (stars >= 140) return 'ЛЕГЕНДА ЦЕХА';
+      if (stars >= 95) return 'МАСТЕР-КОЛОРИСТ';
+      if (stars >= 50) return 'ПРАКТИК';
+      if (stars >= 15) return 'ПОДГОТОВИТЕЛЬ';
+      return 'НОВИЧОК';
+    }
+
+    function sumStars(list) {
+      return list.reduce((sum, s) => sum + Number(state.stars[s.id] || 0), 0);
     }
 
     function renderStats() {
       const maxStars = ALL_SKILLS.length * 3;
-      let totalStars = 0;
-      let prepStars = 0;
-      let primeStars = 0;
-      let ratedCount = 0;
-
-      PREP_SKILLS.forEach(s => {
-        const v = Number(state.stars[s.id] || 0);
-        prepStars += v;
-        totalStars += v;
-        if (v > 0 || (state.notes[s.id] && state.notes[s.id].trim())) ratedCount++;
-      });
-
-      PRIME_SKILLS.forEach(s => {
-        const v = Number(state.stars[s.id] || 0);
-        primeStars += v;
-        totalStars += v;
-        if (v > 0 || (state.notes[s.id] && state.notes[s.id].trim())) ratedCount++;
-      });
-
+      const prepStars = sumStars(PREP_SKILLS);
+      const primeStars = sumStars(PRIME_SKILLS);
+      const paintStars = sumStars(PAINT_SKILLS);
+      const totalStars = prepStars + primeStars + paintStars;
       const pct = Math.round((totalStars / maxStars) * 100);
-      document.getElementById('statStars').textContent = `${totalStars} / ${maxStars}`;
-      document.getElementById('statPercent').textContent = `${pct}%`;
-      document.getElementById('statRank').textContent = getRank(totalStars);
+
+      document.getElementById('rankLabel').textContent = `РАНГ: ${getRank(totalStars)}`;
+      document.getElementById('statStars').textContent = `${totalStars} / ${maxStars}★ (${pct}%)`;
       document.getElementById('progressBar').style.width = `${pct}%`;
-      document.getElementById('doneCountText').textContent = `${ratedCount} из ${ALL_SKILLS.length} этапов в работе`;
-      document.getElementById('prepSummaryBadge').textContent = `${prepStars} / 75★`;
-      document.getElementById('primeSummaryBadge').textContent = `${primeStars} / 36★`;
+      document.getElementById('prepSummaryBadge').textContent = `${prepStars}/${PREP_SKILLS.length * 3}★`;
+      document.getElementById('primeSummaryBadge').textContent = `${primeStars}/${PRIME_SKILLS.length * 3}★`;
+      document.getElementById('paintSummaryBadge').textContent = `${paintStars}/${PAINT_SKILLS.length * 3}★`;
+      document.getElementById('logCountBadge').textContent = `${(state.logs || []).length} зап.`;
 
       const next = ALL_SKILLS.find(s => (state.stars[s.id] || 0) < 3);
-      document.getElementById('nextStepHint').textContent = next ? `Следующий: ${next.id}` : 'Все этапы на 3★!';
+      document.getElementById('nextStepHint').textContent = next ? `Далее: ${next.id}` : '100% освоено!';
     }
 
     function jumpToNextSkill() {
@@ -1150,15 +1480,20 @@
       openSkillSheet(next.id);
     }
 
+    function getPhaseMeta(phase) {
+      if (phase === 'prep') return { list: PREP_SKILLS, filter: filterPrep, searchId: 'searchPrep', chipsId: 'chipsPrep', listId: 'listPrep' };
+      if (phase === 'prime') return { list: PRIME_SKILLS, filter: filterPrime, searchId: 'searchPrime', chipsId: 'chipsPrime', listId: 'listPrime' };
+      return { list: PAINT_SKILLS, filter: filterPaint, searchId: 'searchPaint', chipsId: 'chipsPaint', listId: 'listPaint' };
+    }
+
     function renderChips(phase) {
-      const list = phase === 'prep' ? PREP_SKILLS : PRIME_SKILLS;
-      const cats = ['all', ...Array.from(new Set(list.map(i => i.cat)))];
-      const container = document.getElementById(phase === 'prep' ? 'chipsPrep' : 'chipsPrime');
-      const current = phase === 'prep' ? filterPrep : filterPrime;
+      const meta = getPhaseMeta(phase);
+      const cats = ['all', ...Array.from(new Set(meta.list.map(i => i.cat)))];
+      const container = document.getElementById(meta.chipsId);
 
       container.innerHTML = cats.map(c => {
-        const active = current === c ? 'active' : '';
-        const label = c === 'all' ? 'Все разделы' : c;
+        const active = meta.filter === c ? 'active' : '';
+        const label = c === 'all' ? 'Все темы' : c;
         return `<button class="chip ${active}" onclick="setCategoryFilter('${phase}', '${c.replace(/'/g, "\\'")}')">${label}</button>`;
       }).join('');
     }
@@ -1166,30 +1501,30 @@
     function setCategoryFilter(phase, cat) {
       haptic('light');
       if (phase === 'prep') filterPrep = cat;
-      else filterPrime = cat;
+      else if (phase === 'prime') filterPrime = cat;
+      else filterPaint = cat;
       renderChips(phase);
       renderSkills(phase);
     }
 
     function renderSkills(phase) {
-      const isPrep = phase === 'prep';
-      const source = isPrep ? PREP_SKILLS : PRIME_SKILLS;
-      const query = (document.getElementById(isPrep ? 'searchPrep' : 'searchPrime').value || '').trim().toLowerCase();
-      const catFilter = isPrep ? filterPrep : filterPrime;
-      const target = document.getElementById(isPrep ? 'listPrep' : 'listPrime');
+      const meta = getPhaseMeta(phase);
+      const query = (document.getElementById(meta.searchId).value || '').trim().toLowerCase();
+      const target = document.getElementById(meta.listId);
 
-      const filtered = source.filter(item => {
-        const matchCat = catFilter === 'all' || item.cat === catFilter;
+      const filtered = meta.list.filter(item => {
+        const matchCat = meta.filter === 'all' || item.cat === meta.filter;
         const matchQuery = !query ||
           item.id.toLowerCase().includes(query) ||
           item.title.toLowerCase().includes(query) ||
           item.desc.toLowerCase().includes(query) ||
-          item.cat.toLowerCase().includes(query);
+          item.cat.toLowerCase().includes(query) ||
+          (item.rules && item.rules.toLowerCase().includes(query));
         return matchCat && matchQuery;
       });
 
       if (!filtered.length) {
-        target.innerHTML = `<div class="card"><div class="skill-cat">Ничего не найдено по текущему фильтру.</div></div>`;
+        target.innerHTML = `<div class="card"><div class="skill-cat">Ничего не найдено по этому запросу.</div></div>`;
         return;
       }
 
@@ -1210,23 +1545,33 @@
     }
 
     function buildSkillSvg(skill) {
-      const isPrep = skill.id.startsWith('P-');
-      if (isPrep) {
+      if (skill.id.startsWith('P-')) {
         return `
-          <svg width="100%" height="78" viewBox="0 0 320 78" xmlns="http://www.w3.org/2000/svg">
-            <rect x="10" y="14" width="300" height="50" rx="10" fill="#f6f1e7" stroke="#1d1b18" stroke-width="1.2"/>
-            <path d="M28 52 Q 85 22, 160 42 T 292 30" fill="none" stroke="#9a5b28" stroke-width="2.5" stroke-dasharray="5 3"/>
-            <circle cx="160" cy="42" r="6" fill="#3e6346"/>
-            <text x="160" y="72" text-anchor="middle" font-size="10" fill="#665f55" font-family="monospace">КОНТРОЛЬ ПОВЕРХНОСТИ И РИСКИ · ${skill.id}</text>
+          <svg width="100%" height="74" viewBox="0 0 320 74" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="10" width="304" height="48" rx="10" fill="#f5f0e6" stroke="#161513" stroke-width="1.4"/>
+            <path d="M26 46 Q 90 18, 160 36 T 294 26" fill="none" stroke="#b8581c" stroke-width="2.5" stroke-dasharray="6 3"/>
+            <circle cx="160" cy="36" r="6" fill="#2f6b43"/>
+            <text x="160" y="69" text-anchor="middle" font-size="10" font-weight="700" fill="#5e574e" font-family="monospace">КОНТРОЛЬ ПЛОСКОСТИ И РИСКИ · ${skill.id}</text>
+          </svg>
+        `;
+      }
+      if (skill.id.startsWith('G-')) {
+        return `
+          <svg width="100%" height="74" viewBox="0 0 320 74" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="10" width="304" height="48" rx="10" fill="#f5f0e6" stroke="#161513" stroke-width="1.4"/>
+            <polygon points="75,34 145,18 145,50" fill="rgba(184,88,28,0.22)" stroke="#b8581c" stroke-width="1.4"/>
+            <polygon points="175,34 245,20 245,48" fill="rgba(47,107,67,0.22)" stroke="#2f6b43" stroke-width="1.4"/>
+            <text x="160" y="69" text-anchor="middle" font-size="10" font-weight="700" fill="#5e574e" font-family="monospace">ФАКЕЛ НАПОЛНИТЕЛЯ И ВЫДЕРЖКА · ${skill.id}</text>
           </svg>
         `;
       }
       return `
-        <svg width="100%" height="78" viewBox="0 0 320 78" xmlns="http://www.w3.org/2000/svg">
-          <rect x="10" y="14" width="300" height="50" rx="10" fill="#f6f1e7" stroke="#1d1b18" stroke-width="1.2"/>
-          <polygon points="75,38 145,22 145,54" fill="rgba(154,91,40,0.22)" stroke="#9a5b28" stroke-width="1.2"/>
-          <polygon points="175,38 245,24 245,52" fill="rgba(62,99,70,0.22)" stroke="#3e6346" stroke-width="1.2"/>
-          <text x="160" y="72" text-anchor="middle" font-size="10" fill="#665f55" font-family="monospace">ФАКЕЛ И ПЕРЕКРЫТИЕ 50–70% · ${skill.id}</text>
+        <svg width="100%" height="74" viewBox="0 0 320 74" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="10" width="304" height="48" rx="10" fill="#f5f0e6" stroke="#161513" stroke-width="1.4"/>
+          <line x1="36" y1="26" x2="284" y2="26" stroke="#b8581c" stroke-width="3" stroke-linecap="round"/>
+          <line x1="36" y1="36" x2="284" y2="36" stroke="#161513" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 5"/>
+          <line x1="36" y1="46" x2="284" y2="46" stroke="#2f6b43" stroke-width="3" stroke-linecap="round"/>
+          <text x="160" y="69" text-anchor="middle" font-size="10" font-weight="700" fill="#5e574e" font-family="monospace">ПЕРЕКРЫТИЕ 60% · ДИСТАНЦИЯ 15–20 СМ · ${skill.id}</text>
         </svg>
       `;
     }
@@ -1243,12 +1588,20 @@
       document.getElementById('sheetCat').textContent = skill.cat;
       document.getElementById('sheetDesc').textContent = skill.desc;
       document.getElementById('sheetSvg').innerHTML = buildSkillSvg(skill);
-      document.getElementById('sheetTip').innerHTML = `<strong>Совет из бокса:</strong> ${skill.tip}`;
+
+      const ruleBox = document.getElementById('sheetRules');
+      if (skill.rules) {
+        ruleBox.style.display = 'block';
+        ruleBox.innerHTML = skill.rules;
+      } else {
+        ruleBox.style.display = 'none';
+      }
+
+      document.getElementById('sheetTip').innerHTML = `Совет из бокса: ${skill.tip}`;
       document.getElementById('sheetNote').value = state.notes[id] || '';
 
       updateStarPickerUI();
-      document.getElementById('skillSheet').classList.add('open');
-      if (tg && tg.BackButton) tg.BackButton.show();
+      openSheet('skillSheet');
     }
 
     function selectStars(val) {
@@ -1278,13 +1631,18 @@
       closeSheet('skillSheet');
     }
 
+    function openCalcSheet() {
+      haptic('light');
+      calcMix();
+      openSheet('calcSheet');
+    }
+
     function openCloudSheet() {
       haptic('light');
       document.getElementById('cfgUrl').value = state.cloud.url || '';
       document.getElementById('cfgKey').value = state.cloud.key || '';
-      document.getElementById('cloudStatusText').textContent = `ID профиля: ${getUserId()}. Данные дублируются локально и в таблицу master_progress.`;
-      document.getElementById('cloudSheet').classList.add('open');
-      if (tg && tg.BackButton) tg.BackButton.show();
+      document.getElementById('cloudStatusText').textContent = `ID профиля: ${getUserId()}. Синхронизация с таблицей master_progress.`;
+      openSheet('cloudSheet');
     }
 
     function saveCloudConfig() {
@@ -1296,12 +1654,15 @@
       closeSheet('cloudSheet');
     }
 
+    function openSheet(id) {
+      document.getElementById(id).classList.add('open');
+      if (tg && tg.BackButton) tg.BackButton.show();
+    }
+
     function closeSheet(id) {
       document.getElementById(id).classList.remove('open');
       const anyOpen = document.querySelector('.sheet-backdrop.open');
-      if (!anyOpen && tg && tg.BackButton) {
-        tg.BackButton.hide();
-      }
+      if (!anyOpen && tg && tg.BackButton) tg.BackButton.hide();
     }
 
     function backdropClose(e, id) {
@@ -1317,20 +1678,19 @@
         return;
       }
 
-      const entry = {
+      state.logs.unshift({
         id: Date.now(),
         part,
         hours,
         notes,
         date: new Date().toLocaleDateString('ru-RU')
-      };
+      });
 
-      state.logs.unshift(entry);
       document.getElementById('logPart').value = '';
       document.getElementById('logNotes').value = '';
       saveLocalState();
       pushToCloud();
-      renderLogs();
+      renderAll();
       haptic('success');
       showToast('Запись добавлена');
     }
@@ -1339,14 +1699,14 @@
       state.logs = state.logs.filter(item => item.id !== id);
       saveLocalState();
       pushToCloud();
-      renderLogs();
+      renderAll();
       showToast('Запись удалена');
     }
 
     function renderLogs() {
       const container = document.getElementById('logList');
       if (!state.logs || !state.logs.length) {
-        container.innerHTML = `<div class="card"><div class="skill-cat">Записей пока нет. Добавьте первую отработанную деталь выше.</div></div>`;
+        container.innerHTML = `<div class="card"><div class="skill-cat">Записей пока нет. Добавьте первую деталь выше.</div></div>`;
         return;
       }
 
@@ -1358,7 +1718,7 @@
           <div class="log-entry">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <strong>${escapeHtml(item.part)}</strong>
-              <span class="font-mono" style="font-size:12px; color:var(--accent-bronze);">${item.hours} ч · ${item.date}</span>
+              <span style="font-family:var(--font-mono); font-size:12px; color:var(--accent-bronze);">${item.hours} ч · ${item.date}</span>
             </div>
             ${item.notes ? `<div class="skill-cat" style="margin-top:4px;">${escapeHtml(item.notes)}</div>` : ''}
           </div>
@@ -1371,10 +1731,10 @@
 
     function calcMix() {
       const base = Math.max(0, parseFloat(document.getElementById('calcBase').value) || 0);
-      const ratioParts = (document.getElementById('calcRatio').value || '4:1').split(':').map(Number);
+      const ratioParts = (document.getElementById('calcRatio').value || '2:1').split(':').map(Number);
       const thinnerPct = Math.max(0, parseFloat(document.getElementById('calcThinner').value) || 0);
 
-      const hardener = Math.round(base / (ratioParts[0] || 4) * (ratioParts[1] || 1));
+      const hardener = Math.round(base / (ratioParts[0] || 2) * (ratioParts[1] || 1));
       const thinner = Math.round(base * (thinnerPct / 100));
       const total = base + hardener + thinner;
 
@@ -1447,6 +1807,7 @@
       renderStats();
       renderSkills('prep');
       renderSkills('prime');
+      renderSkills('paint');
       renderLogs();
     }
 
