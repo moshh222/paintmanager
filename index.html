@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>МАЛЯРНЫЙ БОКС // Telegram Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-ivory: #f6f1e7;
+      --bg-sand: #ede5d6;
+      --bg-card: #fbf8f2;
+      --bg-card-hover: #fffdf9;
+      --ink-graphite: #1d1b18;
+      --ink-muted: #665f55;
+      --ink-soft: #8d8477;
+      --accent-bronze: #9a5b28;
+      --accent-bronze-dark: #754219;
+      --accent-bronze-soft: rgba(154, 91, 40, 0.12);
+      --accent-olive: #3e6346;
+      --accent-olive-soft: rgba(62, 99, 70, 0.12);
+      --accent-amber: #b87a1e;
+      --accent-danger: #9e3428;
+      --border-hairline: rgba(29, 27, 24, 0.12);
+      --border-strong: rgba(29, 27, 24, 0.22);
+      --shadow-soft: 0 8px 24px rgba(29, 27, 24, 0.06);
+      --shadow-sheet: 0 -10px 36px rgba(29, 27, 24, 0.18);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-ivory);
+      color: var(--ink-graphite);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-top: var(--safe-top);
+      padding-bottom: calc(82px + var(--safe-bottom));
+    }
+
+    .font-serif { font-family: var(--font-serif); }
+    .font-mono { font-family: var(--font-mono); }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 241, 231, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 19px;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-graphite);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-amber);
+    }
+
+    .sync-pill.synced .sync-dot { background: var(--accent-olive); }
+    .sync-pill.error .sync-dot { background: var(--accent-danger); }
+
+    /* Container & views */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .view {
+      display: none;
+      animation: fadeUp 0.22s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero & cards */
+    .hero-card {
+      background: linear-gradient(145deg, #fbf8f2 0%, #efe6d5 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-bronze);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.08;
+      margin: 0 0 8px;
+    }
+
+    .hero-desc {
+      margin: 0 0 14px;
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink-graphite);
+      line-height: 1.2;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: rgba(29, 27, 24, 0.09);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-bronze), var(--accent-olive));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(29, 27, 24, 0.03);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      margin: 18px 0 10px;
+      line-height: 1.15;
+    }
+
+    .section-title:first-child {
+      margin-top: 4px;
+    }
+
+    /* Buttons & inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink-graphite);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+      min-height: 44px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent-bronze);
+      border-color: var(--accent-bronze);
+      color: #fffdf9;
+    }
+
+    .btn-primary:active {
+      background: var(--accent-bronze-dark);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #fffdf9;
+      color: var(--ink-graphite);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--accent-bronze);
+    }
+
+    .textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    /* Filters & search */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--ink-graphite);
+      color: #fbf8f2;
+      border-color: var(--ink-graphite);
+    }
+
+    /* Skill item */
+    .skill-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .skill-item:active {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-bronze);
+    }
+
+    .skill-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-bronze);
+      font-weight: 600;
+    }
+
+    .skill-name {
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .skill-cat {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .stars-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: var(--bg-sand);
+      color: var(--ink-graphite);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .stars-badge.max {
+      background: var(--accent-olive-soft);
+      color: var(--accent-olive);
+      font-weight: 600;
+    }
+
+    /* Bottom navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(251, 248, 242, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-strong);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 6px calc(6px + var(--safe-bottom));
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      padding: 6px 4px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--ink-muted);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--accent-bronze);
+      background: var(--accent-bronze-soft);
+    }
+
+    .nav-icon {
+      font-size: 17px;
+      line-height: 1.1;
+    }
+
+    /* Bottom sheet modal */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(29, 27, 24, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-ivory);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      padding: 14px 16px calc(24px + var(--safe-bottom));
+      box-shadow: var(--shadow-sheet);
+      animation: sheetUp 0.22s ease;
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      margin: 0 auto 12px;
+    }
+
+    .star-picker {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 10px 0 14px;
+    }
+
+    .star-opt {
+      padding: 10px 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .star-opt.selected {
+      background: var(--accent-bronze);
+      border-color: var(--accent-bronze);
+      color: #fffdf9;
+    }
+
+    .tip-box {
+      background: var(--accent-bronze-soft);
+      border-left: 3px solid var(--accent-bronze);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin: 10px 0 14px;
+    }
+
+    .svg-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      margin: 10px 0 14px;
+      text-align: center;
+    }
+
+    .log-entry {
+      border-left: 3px solid var(--accent-olive);
+      padding-left: 10px;
+      margin-bottom: 10px;
+    }
+
+    .calc-result {
+      background: var(--bg-sand);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(58px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: var(--ink-graphite);
+      color: #fbf8f2;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title">МАЛЯРНЫЙ БОКС</div>
+      <div class="brand-sub" id="userLabel">Мастер · Локальный профиль</div>
+    </div>
+    <button class="sync-pill" id="syncPill" onclick="openCloudSheet()" title="Настройки облака и синхронизации">
+      <span class="sync-dot"></span>
+      <span id="syncText">Синхр...</span>
+    </button>
+  </header>
+
+  <div class="toast" id="toast"></div>
+
+  <main class="container">
+    <!-- ОБЗОР -->
+    <section class="view active" id="view-home">
+      <div class="hero-card">
+        <div class="eyebrow">Atelier &amp; Practice Logbook · 37 этапов</div>
+        <h1 class="hero-title">Геометрия и грунт без компромиссов</h1>
+        <p class="hero-desc">80% качества финального покрытия закладывается до нанесения базы. Отмечайте уровень освоения каждого навыка, фиксируйте детали в журнале и держите пропорции под рукой.</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="statStars">0 / 111</div>
+            <div class="stat-lbl">Звёзды</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statPercent">0%</div>
+            <div class="stat-lbl">Освоено</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statRank" style="font-size:13px;">Новичок</div>
+            <div class="stat-lbl">Ранг в боксе</div>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBar" style="width:0%"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="doneCountText">0 из 37 этапов с оценкой</span>
+          <span id="nextStepHint">Следующий: P-01</span>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-bottom: 14px;">
+        <button class="btn btn-primary" onclick="jumpToNextSkill()">Продолжить практику</button>
+        <button class="btn" onclick="shareProgress()">Поделиться в чат ↗</button>
+      </div>
+
+      <h2 class="section-title">Фазы программы</h2>
+      <div class="card" onclick="switchTab('prep')" style="cursor:pointer;">
+        <div class="card-head">
+          <div>
+            <div class="skill-code">ФАЗА I · 25 НАВЫКОВ</div>
+            <div class="skill-name">Подготовка поверхности под грунт</div>
+          </div>
+          <span class="stars-badge" id="prepSummaryBadge">0 / 75★</span>
+        </div>
+        <div class="skill-cat">СИЗ, мойка, абразивы, выведение риски, шпатлевание, маскировка и обеспыливание.</div>
+      </div>
+
+      <div class="card" onclick="switchTab('prime')" style="cursor:pointer;">
+        <div class="card-head">
+          <div>
+            <div class="skill-code">ФАЗА II · 12 ЭТАПОВ</div>
+            <div class="skill-name">Технология грунтования</div>
+          </div>
+          <span class="stars-badge" id="primeSummaryBadge">0 / 36★</span>
+        </div>
+        <div class="skill-cat">Подбор материалов, смешивание, настройка дюзы и давления, укрывистость и проявка.</div>
+      </div>
+
+      <h2 class="section-title">Калькулятор 2K грунта / лака</h2>
+      <div class="card">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
+          <div>
+            <label class="skill-cat" style="display:block; margin-bottom:4px;">Основа (мл)</label>
+            <input type="number" class="input" id="calcBase" value="200" min="10" oninput="calcMix()" />
+          </div>
+          <div>
+            <label class="skill-cat" style="display:block; margin-bottom:4px;">Пропорция</label>
+            <select class="select" id="calcRatio" onchange="calcMix()">
+              <option value="4:1">4 : 1 (2K грунт)</option>
+              <option value="5:1">5 : 1 (2K грунт HS)</option>
+              <option value="2:1">2 : 1 (2K лак / грунт)</option>
+              <option value="3:1">3 : 1</option>
+              <option value="1:1">1 : 1 (эпоксид / грунт)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="skill-cat" style="display:block; margin-bottom:4px;">Разбавитель (% от основы)</label>
+          <input type="number" class="input" id="calcThinner" value="10" min="0" max="50" oninput="calcMix()" />
+        </div>
+        <div class="calc-result" id="calcResult"></div>
+      </div>
+    </section>
+
+    <!-- ПОДГОТОВКА 25 -->
+    <section class="view" id="view-prep">
+      <h2 class="section-title">Подготовка под грунт (25)</h2>
+      <div class="toolbar">
+        <input type="search" class="input" id="searchPrep" placeholder="Поиск по навыкам подготовки..." oninput="renderSkills('prep')" />
+        <div class="chips" id="chipsPrep"></div>
+      </div>
+      <div id="listPrep"></div>
+    </section>
+
+    <!-- ГРУНТОВАНИЕ 12 -->
+    <section class="view" id="view-prime">
+      <h2 class="section-title">Этапы грунтования (12)</h2>
+      <div class="toolbar">
+        <input type="search" class="input" id="searchPrime" placeholder="Поиск по этапам грунтования..." oninput="renderSkills('prime')" />
+        <div class="chips" id="chipsPrime"></div>
+      </div>
+      <div id="listPrime"></div>
+    </section>
+
+    <!-- ЖУРНАЛ РАБОТ -->
+    <section class="view" id="view-log">
+      <h2 class="section-title">Журнал работ в боксе</h2>
+      <div class="card">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:8px;">
+          <input type="text" class="input" id="logPart" placeholder="Деталь (напр., Крыло ПЛ)" />
+          <input type="number" class="input" id="logHours" placeholder="Часов" step="0.5" min="0.5" value="2" />
+        </div>
+        <input type="text" class="input" id="logNotes" placeholder="Абразив, шпатлёвка, грунт или вывод..." style="margin-bottom:8px;" />
+        <button class="btn btn-primary" style="width:100%;" onclick="addLogEntry()">Добавить запись в журнал</button>
+      </div>
+      <div id="logList"></div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+      <span class="nav-icon">◈</span>
+      <span>Обзор</span>
+    </button>
+    <button class="nav-btn" data-tab="prep" onclick="switchTab('prep')">
+      <span class="nav-icon">◫</span>
+      <span>Подготовка</span>
+    </button>
+    <button class="nav-btn" data-tab="prime" onclick="switchTab('prime')">
+      <span class="nav-icon">◪</span>
+      <span>Грунт</span>
+    </button>
+    <button class="nav-btn" data-tab="log" onclick="switchTab('log')">
+      <span class="nav-icon">☰</span>
+      <span>Журнал</span>
+    </button>
+  </nav>
+
+  <!-- SKILL SHEET -->
+  <div class="sheet-backdrop" id="skillSheet" onclick="backdropClose(event, 'skillSheet')">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="skill-code" id="sheetCode"></div>
+      <h3 class="hero-title" style="font-size:24px; margin-bottom:4px;" id="sheetTitle"></h3>
+      <div class="skill-cat" id="sheetCat" style="margin-bottom:10px;"></div>
+      <p id="sheetDesc" style="margin:0 0 10px; font-size:14px;"></p>
+
+      <div class="svg-box" id="sheetSvg"></div>
+
+      <div class="tip-box" id="sheetTip"></div>
+
+      <div class="eyebrow" style="margin-bottom:4px;">Оценка освоения</div>
+      <div class="star-picker" id="starPicker">
+        <button class="star-opt" data-s="0" onclick="selectStars(0)">0★</button>
+        <button class="star-opt" data-s="1" onclick="selectStars(1)">1★ База</button>
+        <button class="star-opt" data-s="2" onclick="selectStars(2)">2★ Уверенно</button>
+        <button class="star-opt" data-s="3" onclick="selectStars(3)">3★ Мастер</button>
+      </div>
+
+      <div class="eyebrow" style="margin-bottom:4px;">Заметки в боксе</div>
+      <textarea class="textarea" id="sheetNote" placeholder="Запишите наблюдения, зерно, поведение материала..."></textarea>
+
+      <div class="btn-row" style="margin-top:12px;">
+        <button class="btn" onclick="closeSheet('skillSheet')">Закрыть</button>
+        <button class="btn btn-primary" onclick="saveSkillChanges()">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOUD / SETTINGS SHEET -->
+  <div class="sheet-backdrop" id="cloudSheet" onclick="backdropClose(event, 'cloudSheet')">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="eyebrow">Синхронизация и данные</div>
+      <h3 class="hero-title" style="font-size:24px; margin-bottom:8px;">Облако Supabase и бэкап</h3>
+      <p class="hero-desc" id="cloudStatusText">Проверяем подключение к базе...</p>
+
+      <div style="margin-bottom:8px;">
+        <label class="skill-cat" style="display:block; margin-bottom:4px;">Supabase Project URL</label>
+        <input type="text" class="input" id="cfgUrl" />
+      </div>
+      <div style="margin-bottom:12px;">
+        <label class="skill-cat" style="display:block; margin-bottom:4px;">Supabase Anon Key</label>
+        <input type="text" class="input" id="cfgKey" />
+      </div>
+
+      <div class="btn-row" style="margin-bottom:10px;">
+        <button class="btn btn-primary" onclick="saveCloudConfig()">Сохранить и синхр.</button>
+        <button class="btn" onclick="pullFromCloud()">Загрузить из облака</button>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-sm" onclick="exportJson()">Экспорт JSON</button>
+        <button class="btn btn-sm" onclick="document.getElementById('importFile').click()">Импорт JSON</button>
+      </div>
+      <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importJson(event)" />
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_SUPABASE_URL = 'https://tbnorgqnoacustyrlqnw.supabase.co';
+    const DEFAULT_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRibm9yZ3Fub2FjdXN0eXJscW53Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3MjE1MjQsImV4cCI6MjExMTI5NzUyNH0.0hogRHpENUt76Jf5qubWyGEGkkyYEtqNYgjp3PE9Un0';
+
+    const PREP_SKILLS = [
+      { id: 'P-01', cat: 'СИЗ и безопасность', title: 'Респиратор и угольные фильтры', desc: 'Подбор полумаски с фильтрами A1/A2 и предфильтрами P2/P3, проверка прилегания по контуру лица.', tip: 'Снимайте маску только за пределами зоны пыления, чтобы не вдыхать осевшую пыль с резинок.' },
+      { id: 'P-02', cat: 'СИЗ и безопасность', title: 'Защита глаз и кожи', desc: 'Закрытые очки или щиток при шлифовке и работе с химией, нитриловые перчатки при работе с растворителями.', tip: 'Нитрил плотнее латекса при контакте с обезжиривателями и акриловыми разбавителями.' },
+      { id: 'P-03', cat: 'СИЗ и безопасность', title: 'Организация рабочего места и вытяжки', desc: 'Подключение пылесоса к шлифмашинке, контроль освещения и чистоты пола вокруг детали.', tip: 'Боковой свет под острым углом выявляет волны и риску лучше рассеянного верхнего света.' },
+      { id: 'P-04', cat: 'Очистка и мойка', title: 'Первичная мойка и удаление битума/смол', desc: 'Мойка детали от дорожных загрязнений, битума и силикона до начала абразивной обработки.', tip: 'Не растирайте абразив по битуму — он мгновенно забивает круг и царапает металл.' },
+      { id: 'P-05', cat: 'Очистка и мойка', title: 'Обезжиривание по системе «нанес-вытер»', desc: 'Работа двумя салфетками: одной наносим антисиликон, сухой чистой сразу собираем загрязнения.', tip: 'Не ждите полного высыхания обезжиривателя на поверхности — снимайте его чистой салфеткой.' },
+      { id: 'P-06', cat: 'Абразивы и инструмент', title: 'Градация абразивов и круг орбиты', desc: 'Понимание разницы между ходом эксцентрика (2.5 / 5 / 8 мм) и зерном P80–P500.', tip: 'Ход 5 мм — универсальный стандарт для подготовки; 2.5 мм — для тонкой доводки.' },
+      { id: 'P-07', cat: 'Абразивы и инструмент', title: 'Работа ручными брусками и рубашками', desc: 'Выбор жёсткости бруска под плоские, выпуклые или вогнутые плоскости кузова.', tip: 'Держите брусок всей плоскостью, не заваливая края пальцами.' },
+      { id: 'P-08', cat: 'Абразивы и инструмент', title: 'Контроль скорости и прижима машинки', desc: 'Работа без сильного нажима: абразив режет за счёт скорости и зерна, а не веса руки.', tip: 'Сильный прижим греет деталь, скругляет грани и оставляет «поросячьи хвостики».' },
+      { id: 'P-09', cat: 'Зачистка и дефекты', title: 'Локальное вскрытие коррозии и сколов', desc: 'Полное удаление очагов ржавчины до чистого светлого металла, включая края сколов.', tip: 'Если оставить тёмные точки коррозии под грунтом, вздутие вернётся.' },
+      { id: 'P-10', cat: 'Зачистка и дефекты', title: 'Снятие старого ЛКП и переходы на заводское покрытие', desc: 'Плавное стачивание краёв ремонта без резких ступенек и перегрева пластика/металла.', tip: 'Делайте широкий плавный «ус» вокруг повреждённого участка — так переход не проявится.' },
+      { id: 'P-11', cat: 'Зачистка и дефекты', title: 'Подготовка голого металла под травящий/эпоксидный грунт', desc: 'Выбор правильного зерна для адгезии (обычно P80–P180 в зависимости от системы материалов).', tip: 'Голый металл долго не оставляйте открытым — сразу закрывайте грунтом.' },
+      { id: 'P-12', cat: 'Зачистка и дефекты', title: 'Удаление заводского/ремонтного катафореза и старой шпатлёвки', desc: 'Оценка прочности старых слоёв: отслаивающиеся и потрескавшиеся участки снимаются полностью.', tip: 'Надёжное основание важнее скорости — слабый слой снизу тянет за собой весь ремонт.' },
+      { id: 'P-13', cat: 'Шпатлевание', title: 'Подбор типа шпатлёвки (стекло, волокно, универсальная, доводочная)', desc: 'Понимание, где применять армирующую/стекловолокно, базовую наполняющую и финишную/доводочную.', tip: 'Стекловолокно и металлонаполненные составы — для прочности и глубины, доводочные — для тонкого вывода.' },
+      { id: 'P-14', cat: 'Шпатлевание', title: 'Точный замес шпатлёвки с отвердителем', desc: 'Соблюдение пропорции (обычно 2–3% по весу) и тщательное перемешивание без пузырьков воздуха.', tip: 'Перебор отвердителя даёт пятна просвечивания и хрупкость, недобор — липкость и усадку.' },
+      { id: 'P-15', cat: 'Шпатлевание', title: 'Нанесение шпатлёвки без воздушных раковин', desc: 'Работа шпателем под правильным углом с прижимом от центра к краям.', tip: 'Набирайте состав на ребро шпателя чисто, без наплывов на обратной стороне.' },
+      { id: 'P-16', cat: 'Шпатлевание', title: 'Выведение плоскости и геометрии ребра', desc: 'Перекрёстные движения бруском с контролем световой бликовой линии и проявкой.', tip: 'Чередуйте направления шлифовки под углом ~45°, чтобы сразу видеть ямы и бугры.' },
+      { id: 'P-17', cat: 'Шпатлевание', title: 'Утончение краёв шпатлёвки («выход на ноль»)', desc: 'Плавное сведение границы шпатлёвки с металлом или старым покрытием.', tip: 'Чёткая граница шпатлёвки почти всегда проступает сквозь грунт и базу.' },
+      { id: 'P-18', cat: 'Шпатлевание', title: 'Работа с проявочным покрытием (сухим или аэрозольным)', desc: 'Нанесение проявки тонким слоем для контроля глубины риски и неровностей.', tip: 'Пока следы проявки не ушли полностью — плоскость ещё не выведена.' },
+      { id: 'P-19', cat: 'Переход на грунт', title: 'Снятие грубой риски после шпатлёвки и ремонта', desc: 'Последовательный переход с грубого зерна на более мелкое (например, P80 → P120 → P180/P240).', tip: 'Не перескакивайте через два шага зерна — глубокая риска останется.' },
+      { id: 'P-20', cat: 'Переход на грунт', title: 'Матирование прилегающих зон под грунт', desc: 'Подготовка зоны вокруг ремонта (обычно P320–P500 в зависимости от техкарты) для сцепления грунта.', tip: 'Матируйте с запасом 10–15 см за пределы будущего пятна грунта.' },
+      { id: 'P-21', cat: 'Переход на грунт', title: 'Сенсорный контроль («слепое» прощупывание)', desc: 'Проверка поверхности ладонью через тонкую перчатку или ткань для поиска микроволн.', tip: 'Пальцы чувствуют плавные волны, которые глаз иногда пропускает при плохом свете.' },
+      { id: 'P-22', cat: 'Маскировка', title: 'Оклейка проёмов, кромок и уплотнителей', desc: 'Аккуратная работа малярным скотчем и валиком/шнуром для защиты внутренних полостей.', tip: 'Заворачивайте край скотча или приподнимайте резинку, чтобы не получить жёсткую ступеньку.' },
+      { id: 'P-23', cat: 'Маскировка', title: 'Укрытие кузова бумагой/плёнкой от опыла', desc: 'Полное закрытие соседних деталей от оседания абразивной пыли и грунтового тумана.', tip: 'Используйте антистатическую малярную плёнку — она притягивает опыл и не сползает.' },
+      { id: 'P-24', cat: 'Финал перед грунтом', title: 'Обдув воздухом и обеспыливание липкой салфеткой', desc: 'Удаление пыли из щелей, молдингов и с поверхности детали без сильного прижима салфеткой.', tip: 'Липкой салфеткой ведите легко — сильный нажим оставит липкие следы.' },
+      { id: 'P-25', cat: 'Финал перед грунтом', title: 'Финальное обезжиривание и контроль готовности', desc: 'Финишная протирка чистой салфеткой перед подачей детали на грунтование.', tip: 'Проверьте деталь под углом: ни пыли, ни жирных разводов, ни незаклеенных щелей.' }
+    ];
+
+    const PRIME_SKILLS = [
+      { id: 'G-01', cat: 'Материалы и химия', title: 'Выбор системы грунта под задачу', desc: 'Различие между 2K акриловым наполнителем, эпоксидным грунтом, кислотным (wash) грунтом и грунтом по пластику.', tip: 'Кислотный грунт не перекрывают напрямую 2K шпатлёвкой — сначала идёт изолятор/эпоксид.' },
+      { id: 'G-02', cat: 'Материалы и химия', title: 'Чтение технической карты (TDS)', desc: 'Проверка пропорции смешивания, жизнеспособности смеси, межслойной выдержки и времени сушки.', tip: 'Соблюдение TDS избавляет от просадок, пузырей и плохой шлифуемости.' },
+      { id: 'G-03', cat: 'Подготовка смеси', title: 'Точное соблюдение пропорции и вязкости', desc: 'Смешивание основы, отвердителя и при необходимости разбавителя с контролем вязкости.', tip: 'Не лейте разбавитель «на глаз» слишком много — грунт потеряет толщину и начнёт течь.' },
+      { id: 'G-04', cat: 'Подготовка смеси', title: 'Фильтрация грунта через мерный стакан/воронку', desc: 'Процеживание готовой смеси через фильтр (обычно 125–190 мкм) перед заливкой в бачок.', tip: 'Фильтр убирает случайные сгустки и соринки, которые испортили бы факел.' },
+      { id: 'G-05', cat: 'Оборудование', title: 'Подбор дюзы краскопульта под грунт', desc: 'Использование дюз 1.6–2.0 мм (или 2.2–2.5 мм для густых наполнителей) под тип краскопульта.', tip: 'Слишком маленькая дюза заставит гнать грунт на высоком давлении и даст сухой опыл.' },
+      { id: 'G-06', cat: 'Оборудование', title: 'Настройка давления воздуха и подачи материала', desc: 'Регулировка входного/рабочего давления, ширины факела и открытия иглы.', tip: 'Настраивайте давление при нажатом курке на пробном листе.' },
+      { id: 'G-07', cat: 'Оборудование', title: 'Проверка формы факела на тест-листе', desc: 'Оценка равномерности распыла по высоте факела без «гантелей» и перекосов.', tip: 'Ровный вытянутый эллипс без плевков — признак чистого сопла и верных настроек.' },
+      { id: 'G-08', cat: 'Техника нанесения', title: 'Дистанция, скорость и перекрытие проходов', desc: 'Выдержка дистанции 12–18 см, ровная скорость руки и перекрытие факела на 50–70%.', tip: 'Двигайте весь корпус/предплечье, а не только кисть — так сохраняется ровная дуга.' },
+      { id: 'G-09', cat: 'Техника нанесения', title: 'Первый «прилипающий» слой и последующие слои', desc: 'Нанесение первого тонкого слоя для адгезии и полных мокрых слоёв для набора толщины.', tip: 'Не пытайтесь набрать всю толщину за один жирный проход — получите подтёк или закипание.' },
+      { id: 'G-10', cat: 'Межслойная выдержка', title: 'Контроль подсушки между слоями до матового состояния', desc: 'Выдержка 5–15 минут (по температуре и TDS) до нанесения следующего слоя.', tip: 'Наносить второй мокрый слой по сырому первому опасно для стабильности слоя.' },
+      { id: 'G-11', cat: 'Контроль и дефекты', title: 'Контроль толщины слоя и отсутствие дефектов', desc: 'Проверка на отсутствие подтёков, кратеров, закипания и сухого опыла на краях.', tip: 'Сразу после грунтования промойте краскопульт — засохший 2K грунт чистится в разы тяжелее.' },
+      { id: 'G-12', cat: 'Подготовка к шлифовке', title: 'Сушка и проявка перед шлифованием грунта', desc: 'Полная выдержка/сушка по технологии и нанесение проявки перед выведением плоскости.', tip: 'Не шлифуйте недосушенный 2K грунт — он забивает абразив и проседает позже.' }
+    ];
+
+    const ALL_SKILLS = [...PREP_SKILLS, ...PRIME_SKILLS];
+    const STORAGE_KEY = 'malyar_box_tg_v1';
+
+    let state = {
+      stars: {},
+      notes: {},
+      logs: [],
+      cloud: {
+        url: DEFAULT_SUPABASE_URL,
+        key: DEFAULT_SUPABASE_ANON_KEY
+      },
+      updatedAt: 0
+    };
+
+    let activeSkillId = null;
+    let tempStars = 0;
+    let filterPrep = 'all';
+    let filterPrime = 'all';
+    let tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    let tgUser = null;
+
+    function initApp() {
+      loadLocalState();
+      initTelegram();
+      calcMix();
+      renderChips('prep');
+      renderChips('prime');
+      renderAll();
+      syncWithCloud(true);
+    }
+
+    function initTelegram() {
+      if (tg) {
+        try {
+          tg.ready();
+          tg.expand();
+          if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+            tgUser = tg.initDataUnsafe.user;
+            const name = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || tgUser.username || 'Мастер';
+            document.getElementById('userLabel').textContent = `${name} · ID ${tgUser.id}`;
+          }
+          tg.BackButton.onClick(() => {
+            if (document.getElementById('skillSheet').classList.contains('open')) {
+              closeSheet('skillSheet');
+            } else if (document.getElementById('cloudSheet').classList.contains('open')) {
+              closeSheet('cloudSheet');
+            }
+          });
+        } catch (e) {}
+      }
+    }
+
+    function haptic(type = 'light') {
+      if (tg && tg.HapticFeedback) {
+        try {
+          if (type === 'success') tg.HapticFeedback.notificationOccurred('success');
+          else tg.HapticFeedback.impactOccurred(type);
+        } catch (e) {}
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...state,
+            ...parsed,
+            cloud: {
+              url: (parsed.cloud && parsed.cloud.url) || DEFAULT_SUPABASE_URL,
+              key: (parsed.cloud && parsed.cloud.key) || DEFAULT_SUPABASE_ANON_KEY
+            }
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveLocalState() {
+      state.updatedAt = Date.now();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      if (tg && tg.CloudStorage) {
+        try {
+          const compact = JSON.stringify({ stars: state.stars, notes: state.notes, logs: state.logs, updatedAt: state.updatedAt });
+          if (compact.length < 3800) {
+            tg.CloudStorage.setItem('malyar_progress', compact);
+          }
+        } catch (e) {}
+      }
+    }
+
+    function getUserId() {
+      if (tgUser && tgUser.id) return String(tgUser.id);
+      let guestId = localStorage.getItem('malyar_guest_id');
+      if (!guestId) {
+        guestId = 'guest_' + Math.random().toString(36).slice(2, 10);
+        localStorage.setItem('malyar_guest_id', guestId);
+      }
+      return guestId;
+    }
+
+    function normalizeBaseUrl(url) {
+      return (url || '').trim().replace(/\/+$/, '').replace(/\/rest\/v1$/i, '');
+    }
+
+    function setSyncStatus(mode, text) {
+      const pill = document.getElementById('syncPill');
+      const label = document.getElementById('syncText');
+      pill.classList.remove('synced', 'error');
+      if (mode === 'synced') pill.classList.add('synced');
+      if (mode === 'error') pill.classList.add('error');
+      label.textContent = text;
+    }
+
+    async function syncWithCloud(pullIfNewer = false) {
+      const baseUrl = normalizeBaseUrl(state.cloud.url);
+      const apiKey = (state.cloud.key || '').trim();
+      if (!baseUrl || !apiKey) {
+        setSyncStatus('error', 'Нет ключей');
+        return;
+      }
+
+      setSyncStatus('', 'Синхр...');
+      const userId = getUserId();
+      const endpoint = `${baseUrl}/rest/v1/master_progress?user_id=eq.${encodeURIComponent(userId)}&select=data,updated_at`;
+
+      try {
+        const res = await fetch(endpoint, {
+          headers: {
+            'apikey': apiKey,
+            'Authorization': `Bearer ${apiKey}`
+          }
+        });
+
+        if (!res.ok) {
+          setSyncStatus('error', 'Ошибка БД');
+          return;
+        }
+
+        const rows = await res.json();
+        if (pullIfNewer && Array.isArray(rows) && rows.length > 0 && rows[0].data) {
+          const remote = rows[0].data;
+          const remoteTs = remote.updatedAt || 0;
+          if (remoteTs > (state.updatedAt || 0)) {
+            state.stars = remote.stars || {};
+            state.notes = remote.notes || {};
+            state.logs = remote.logs || [];
+            state.updatedAt = remoteTs;
+            saveLocalState();
+            renderAll();
+          }
+        }
+
+        await pushToCloud();
+      } catch (err) {
+        setSyncStatus('error', 'Офлайн');
+      }
+    }
+
+    async function pushToCloud() {
+      const baseUrl = normalizeBaseUrl(state.cloud.url);
+      const apiKey = (state.cloud.key || '').trim();
+      if (!baseUrl || !apiKey) return;
+
+      const userId = getUserId();
+      const payload = {
+        user_id: userId,
+        username: tgUser && tgUser.username ? tgUser.username : null,
+        first_name: tgUser && tgUser.first_name ? tgUser.first_name : 'Мастер',
+        data: {
+          stars: state.stars,
+          notes: state.notes,
+          logs: state.logs,
+          updatedAt: state.updatedAt || Date.now()
+        },
+        updated_at: new Date().toISOString()
+      };
+
+      try {
+        const res = await fetch(`${baseUrl}/rest/v1/master_progress?on_conflict=user_id`, {
+          method: 'POST',
+          headers: {
+            'apikey': apiKey,
+            'Authorization': `Bearer ${apiKey}`,
+            'Content-Type': 'application/json',
+            'Prefer': 'resolution=merge-duplicates,return=minimal'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (res.ok) {
+          setSyncStatus('synced', 'Облако ОК');
+        } else {
+          setSyncStatus('error', 'Ошибка прав');
+        }
+      } catch (e) {
+        setSyncStatus('error', 'Офлайн');
+      }
+    }
+
+    async function pullFromCloud() {
+      const baseUrl = normalizeBaseUrl(state.cloud.url);
+      const apiKey = (state.cloud.key || '').trim();
+      if (!baseUrl || !apiKey) {
+        showToast('Укажите URL и ключ');
+        return;
+      }
+      const userId = getUserId();
+      try {
+        const res = await fetch(`${baseUrl}/rest/v1/master_progress?user_id=eq.${encodeURIComponent(userId)}&select=data`, {
+          headers: {
+            'apikey': apiKey,
+            'Authorization': `Bearer ${apiKey}`
+          }
+        });
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length > 0 && rows[0].data) {
+          state.stars = rows[0].data.stars || {};
+          state.notes = rows[0].data.notes || {};
+          state.logs = rows[0].data.logs || [];
+          state.updatedAt = rows[0].data.updatedAt || Date.now();
+          saveLocalState();
+          renderAll();
+          setSyncStatus('synced', 'Облако ОК');
+          showToast('Данные загружены из облака');
+          closeSheet('cloudSheet');
+        } else {
+          showToast('В облаке пока пусто — сохраняю текущие');
+          await pushToCloud();
+        }
+      } catch (e) {
+        showToast('Не удалось подключиться к Supabase');
+      }
+    }
+
+    function switchTab(tab) {
+      haptic('light');
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + tab).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getRank(stars) {
+      if (stars >= 95) return 'Легенда цеха';
+      if (stars >= 65) return 'Мастер-колорист';
+      if (stars >= 35) return 'Практик';
+      if (stars >= 12) return 'Подготовитель';
+      return 'Новичок';
+    }
+
+    function renderStats() {
+      const maxStars = ALL_SKILLS.length * 3;
+      let totalStars = 0;
+      let prepStars = 0;
+      let primeStars = 0;
+      let ratedCount = 0;
+
+      PREP_SKILLS.forEach(s => {
+        const v = Number(state.stars[s.id] || 0);
+        prepStars += v;
+        totalStars += v;
+        if (v > 0 || (state.notes[s.id] && state.notes[s.id].trim())) ratedCount++;
+      });
+
+      PRIME_SKILLS.forEach(s => {
+        const v = Number(state.stars[s.id] || 0);
+        primeStars += v;
+        totalStars += v;
+        if (v > 0 || (state.notes[s.id] && state.notes[s.id].trim())) ratedCount++;
+      });
+
+      const pct = Math.round((totalStars / maxStars) * 100);
+      document.getElementById('statStars').textContent = `${totalStars} / ${maxStars}`;
+      document.getElementById('statPercent').textContent = `${pct}%`;
+      document.getElementById('statRank').textContent = getRank(totalStars);
+      document.getElementById('progressBar').style.width = `${pct}%`;
+      document.getElementById('doneCountText').textContent = `${ratedCount} из ${ALL_SKILLS.length} этапов в работе`;
+      document.getElementById('prepSummaryBadge').textContent = `${prepStars} / 75★`;
+      document.getElementById('primeSummaryBadge').textContent = `${primeStars} / 36★`;
+
+      const next = ALL_SKILLS.find(s => (state.stars[s.id] || 0) < 3);
+      document.getElementById('nextStepHint').textContent = next ? `Следующий: ${next.id}` : 'Все этапы на 3★!';
+    }
+
+    function jumpToNextSkill() {
+      const next = ALL_SKILLS.find(s => (state.stars[s.id] || 0) < 3) || ALL_SKILLS[0];
+      openSkillSheet(next.id);
+    }
+
+    function renderChips(phase) {
+      const list = phase === 'prep' ? PREP_SKILLS : PRIME_SKILLS;
+      const cats = ['all', ...Array.from(new Set(list.map(i => i.cat)))];
+      const container = document.getElementById(phase === 'prep' ? 'chipsPrep' : 'chipsPrime');
+      const current = phase === 'prep' ? filterPrep : filterPrime;
+
+      container.innerHTML = cats.map(c => {
+        const active = current === c ? 'active' : '';
+        const label = c === 'all' ? 'Все разделы' : c;
+        return `<button class="chip ${active}" onclick="setCategoryFilter('${phase}', '${c.replace(/'/g, "\\'")}')">${label}</button>`;
+      }).join('');
+    }
+
+    function setCategoryFilter(phase, cat) {
+      haptic('light');
+      if (phase === 'prep') filterPrep = cat;
+      else filterPrime = cat;
+      renderChips(phase);
+      renderSkills(phase);
+    }
+
+    function renderSkills(phase) {
+      const isPrep = phase === 'prep';
+      const source = isPrep ? PREP_SKILLS : PRIME_SKILLS;
+      const query = (document.getElementById(isPrep ? 'searchPrep' : 'searchPrime').value || '').trim().toLowerCase();
+      const catFilter = isPrep ? filterPrep : filterPrime;
+      const target = document.getElementById(isPrep ? 'listPrep' : 'listPrime');
+
+      const filtered = source.filter(item => {
+        const matchCat = catFilter === 'all' || item.cat === catFilter;
+        const matchQuery = !query ||
+          item.id.toLowerCase().includes(query) ||
+          item.title.toLowerCase().includes(query) ||
+          item.desc.toLowerCase().includes(query) ||
+          item.cat.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (!filtered.length) {
+        target.innerHTML = `<div class="card"><div class="skill-cat">Ничего не найдено по текущему фильтру.</div></div>`;
+        return;
+      }
+
+      target.innerHTML = filtered.map(item => {
+        const s = Number(state.stars[item.id] || 0);
+        const hasNote = Boolean(state.notes[item.id] && state.notes[item.id].trim());
+        const starText = '★'.repeat(s) + '☆'.repeat(3 - s);
+        return `
+          <div class="skill-item" onclick="openSkillSheet('${item.id}')">
+            <div style="min-width:0;">
+              <div class="skill-code">${item.id} · ${item.cat}${hasNote ? ' · заметка' : ''}</div>
+              <div class="skill-name">${item.title}</div>
+            </div>
+            <div class="stars-badge ${s === 3 ? 'max' : ''}">${starText}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buildSkillSvg(skill) {
+      const isPrep = skill.id.startsWith('P-');
+      if (isPrep) {
+        return `
+          <svg width="100%" height="78" viewBox="0 0 320 78" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="14" width="300" height="50" rx="10" fill="#f6f1e7" stroke="#1d1b18" stroke-width="1.2"/>
+            <path d="M28 52 Q 85 22, 160 42 T 292 30" fill="none" stroke="#9a5b28" stroke-width="2.5" stroke-dasharray="5 3"/>
+            <circle cx="160" cy="42" r="6" fill="#3e6346"/>
+            <text x="160" y="72" text-anchor="middle" font-size="10" fill="#665f55" font-family="monospace">КОНТРОЛЬ ПОВЕРХНОСТИ И РИСКИ · ${skill.id}</text>
+          </svg>
+        `;
+      }
+      return `
+        <svg width="100%" height="78" viewBox="0 0 320 78" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="14" width="300" height="50" rx="10" fill="#f6f1e7" stroke="#1d1b18" stroke-width="1.2"/>
+          <polygon points="75,38 145,22 145,54" fill="rgba(154,91,40,0.22)" stroke="#9a5b28" stroke-width="1.2"/>
+          <polygon points="175,38 245,24 245,52" fill="rgba(62,99,70,0.22)" stroke="#3e6346" stroke-width="1.2"/>
+          <text x="160" y="72" text-anchor="middle" font-size="10" fill="#665f55" font-family="monospace">ФАКЕЛ И ПЕРЕКРЫТИЕ 50–70% · ${skill.id}</text>
+        </svg>
+      `;
+    }
+
+    function openSkillSheet(id) {
+      const skill = ALL_SKILLS.find(s => s.id === id);
+      if (!skill) return;
+      haptic('light');
+      activeSkillId = id;
+      tempStars = Number(state.stars[id] || 0);
+
+      document.getElementById('sheetCode').textContent = skill.id;
+      document.getElementById('sheetTitle').textContent = skill.title;
+      document.getElementById('sheetCat').textContent = skill.cat;
+      document.getElementById('sheetDesc').textContent = skill.desc;
+      document.getElementById('sheetSvg').innerHTML = buildSkillSvg(skill);
+      document.getElementById('sheetTip').innerHTML = `<strong>Совет из бокса:</strong> ${skill.tip}`;
+      document.getElementById('sheetNote').value = state.notes[id] || '';
+
+      updateStarPickerUI();
+      document.getElementById('skillSheet').classList.add('open');
+      if (tg && tg.BackButton) tg.BackButton.show();
+    }
+
+    function selectStars(val) {
+      haptic('medium');
+      tempStars = Number(val);
+      updateStarPickerUI();
+    }
+
+    function updateStarPickerUI() {
+      document.querySelectorAll('#starPicker .star-opt').forEach(btn => {
+        btn.classList.toggle('selected', Number(btn.dataset.s) === tempStars);
+      });
+    }
+
+    function saveSkillChanges() {
+      if (!activeSkillId) return;
+      state.stars[activeSkillId] = tempStars;
+      const noteVal = document.getElementById('sheetNote').value.trim();
+      if (noteVal) state.notes[activeSkillId] = noteVal;
+      else delete state.notes[activeSkillId];
+
+      saveLocalState();
+      pushToCloud();
+      renderAll();
+      haptic('success');
+      showToast(`Сохранено: ${activeSkillId} (${tempStars}★)`);
+      closeSheet('skillSheet');
+    }
+
+    function openCloudSheet() {
+      haptic('light');
+      document.getElementById('cfgUrl').value = state.cloud.url || '';
+      document.getElementById('cfgKey').value = state.cloud.key || '';
+      document.getElementById('cloudStatusText').textContent = `ID профиля: ${getUserId()}. Данные дублируются локально и в таблицу master_progress.`;
+      document.getElementById('cloudSheet').classList.add('open');
+      if (tg && tg.BackButton) tg.BackButton.show();
+    }
+
+    function saveCloudConfig() {
+      state.cloud.url = normalizeBaseUrl(document.getElementById('cfgUrl').value);
+      state.cloud.key = (document.getElementById('cfgKey').value || '').trim();
+      saveLocalState();
+      syncWithCloud(true);
+      showToast('Настройки облака сохранены');
+      closeSheet('cloudSheet');
+    }
+
+    function closeSheet(id) {
+      document.getElementById(id).classList.remove('open');
+      const anyOpen = document.querySelector('.sheet-backdrop.open');
+      if (!anyOpen && tg && tg.BackButton) {
+        tg.BackButton.hide();
+      }
+    }
+
+    function backdropClose(e, id) {
+      if (e.target.id === id) closeSheet(id);
+    }
+
+    function addLogEntry() {
+      const part = document.getElementById('logPart').value.trim();
+      const hours = parseFloat(document.getElementById('logHours').value) || 1;
+      const notes = document.getElementById('logNotes').value.trim();
+      if (!part) {
+        showToast('Укажите деталь');
+        return;
+      }
+
+      const entry = {
+        id: Date.now(),
+        part,
+        hours,
+        notes,
+        date: new Date().toLocaleDateString('ru-RU')
+      };
+
+      state.logs.unshift(entry);
+      document.getElementById('logPart').value = '';
+      document.getElementById('logNotes').value = '';
+      saveLocalState();
+      pushToCloud();
+      renderLogs();
+      haptic('success');
+      showToast('Запись добавлена');
+    }
+
+    function deleteLogEntry(id) {
+      state.logs = state.logs.filter(item => item.id !== id);
+      saveLocalState();
+      pushToCloud();
+      renderLogs();
+      showToast('Запись удалена');
+    }
+
+    function renderLogs() {
+      const container = document.getElementById('logList');
+      if (!state.logs || !state.logs.length) {
+        container.innerHTML = `<div class="card"><div class="skill-cat">Записей пока нет. Добавьте первую отработанную деталь выше.</div></div>`;
+        return;
+      }
+
+      const totalHours = state.logs.reduce((acc, item) => acc + (Number(item.hours) || 0), 0);
+      const summary = `<div class="card"><div class="skill-code">ИТОГО В ЖУРНАЛЕ: ${state.logs.length} ДЕТАЛЕЙ · ${totalHours} Ч</div></div>`;
+
+      const items = state.logs.map(item => `
+        <div class="card">
+          <div class="log-entry">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong>${escapeHtml(item.part)}</strong>
+              <span class="font-mono" style="font-size:12px; color:var(--accent-bronze);">${item.hours} ч · ${item.date}</span>
+            </div>
+            ${item.notes ? `<div class="skill-cat" style="margin-top:4px;">${escapeHtml(item.notes)}</div>` : ''}
+          </div>
+          <button class="btn btn-sm" onclick="deleteLogEntry(${item.id})">Удалить</button>
+        </div>
+      `).join('');
+
+      container.innerHTML = summary + items;
+    }
+
+    function calcMix() {
+      const base = Math.max(0, parseFloat(document.getElementById('calcBase').value) || 0);
+      const ratioParts = (document.getElementById('calcRatio').value || '4:1').split(':').map(Number);
+      const thinnerPct = Math.max(0, parseFloat(document.getElementById('calcThinner').value) || 0);
+
+      const hardener = Math.round(base / (ratioParts[0] || 4) * (ratioParts[1] || 1));
+      const thinner = Math.round(base * (thinnerPct / 100));
+      const total = base + hardener + thinner;
+
+      document.getElementById('calcResult').innerHTML =
+        `Основа: <b>${base} мл</b> · Отвердитель: <b>${hardener} мл</b> · Разбавитель: <b>${thinner} мл</b><br/>Итого готовой смеси: <b>~${total} мл</b>`;
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `malyar-box-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON сохранён');
+    }
+
+    function importJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state.stars = parsed.stars || {};
+          state.notes = parsed.notes || {};
+          state.logs = parsed.logs || [];
+          state.updatedAt = Date.now();
+          saveLocalState();
+          pushToCloud();
+          renderAll();
+          showToast('Прогресс импортирован');
+          closeSheet('cloudSheet');
+        } catch (e) {
+          showToast('Ошибка формата JSON');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function shareProgress() {
+      const totalStars = ALL_SKILLS.reduce((sum, s) => sum + Number(state.stars[s.id] || 0), 0);
+      const maxStars = ALL_SKILLS.length * 3;
+      const pct = Math.round((totalStars / maxStars) * 100);
+      const text = `Малярный Бокс: мой прогресс ${totalStars}/${maxStars}★ (${pct}%), ранг — ${getRank(totalStars)}.`;
+
+      if (tg && typeof tg.switchInlineQuery === 'function') {
+        try {
+          tg.switchInlineQuery(text, ['users', 'groups']);
+          return;
+        } catch (e) {}
+      }
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => showToast('Текст прогресса скопирован'));
+      } else {
+        showToast(text);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAll() {
+      renderStats();
+      renderSkills('prep');
+      renderSkills('prime');
+      renderLogs();
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
